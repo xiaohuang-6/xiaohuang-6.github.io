@@ -1,7 +1,7 @@
 # Xiao Huang
 
-Personal portfolio: AI for Science, research engineering, and scientific software.
+Personal portfolio: ML systems, autonomous scientific AI agents, and AI for Science.
 
 Website: https://xiaohuang-6.github.io/
 
-Built with HTML, CSS, and JavaScript. GitHub Pages publishes the root of `main`.
+Built with semantic HTML, CSS, and progressive-enhancement JavaScript. GitHub Pages publishes the root of `main`.
