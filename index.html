@@ -58,17 +58,20 @@
         <div class="introduction-grid">
           <div data-reveal>
             <p class="eyebrow">ML SYSTEMS · AI AGENTS · AI FOR SCIENCE</p>
-            <h1 id="hero-heading">Hi, I’m<br><em>Xiao Huang.</em></h1>
+            <h1 id="hero-heading">
+              <span class="line-mask"><span>Hi, I’m</span></span>
+              <span class="line-mask"><span><em>Xiao Huang.</em></span></span>
+            </h1>
             <p class="field-cue" aria-hidden="true">
               <span class="cue-dot"></span>
               <span>Interactive lattice field · move cursor or click to excite</span>
             </p>
           </div>
-          <div class="introduction-copy" data-reveal style="--reveal-delay: 80ms">
+          <div class="introduction-copy" data-reveal style="--reveal-delay: 90ms">
             <p>I’m a <strong>Ph.D. Candidate in Chemistry</strong> and <strong>M.S. student in Electrical &amp; Computer Engineering (ECE)</strong> at <strong>Duke University</strong> (Expected Feb 2027), originally from Beijing, China, with a B.S. in Chemistry and Minor in Music from <strong>Emory University</strong>.</p>
             <p>My work bridges <strong>PB-scale ML systems</strong>, <strong>autonomous scientific AI agents</strong>, and <strong>computational molecular science</strong>—from productionizing real-time anomaly detection at <strong>Google Cloud</strong> to building frontier agent benchmarks (<strong>FrontierPhysics</strong>, adopted in the Artificial Analysis Intelligence Index v5.1) and designing proteins, drugs, and battery materials.</p>
             <div class="hero-actions">
-              <a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+              <a class="button button-dark" href="#work" data-magnetic>Explore my work <span aria-hidden="true">↓</span></a>
               <a class="text-link" href="assets/Xiao_Huang_CV_Public.pdf" download>Download CV <span aria-hidden="true">↓</span><span class="sr-only"> (public PDF)</span></a>
               <a class="text-link secondary-link" href="https://scholar.google.com/citations?user=Xtf07y4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
             </div>
@@ -84,7 +87,7 @@
         <dl class="impact-strip" aria-label="Selected highlights" data-reveal>
           <div class="impact-item">
             <dt>Google Cloud AI Infra</dt>
-            <dd class="impact-value">50,000×</dd>
+            <dd class="impact-value" data-count-to="50000" data-format="comma" data-suffix="×">50,000×</dd>
             <dd class="impact-caption">Spanner log reduction (5 PB → 100 GB) &amp; outage triage slashed from hours to &lt;5 min</dd>
           </div>
           <div class="impact-item">
@@ -94,7 +97,7 @@
           </div>
           <div class="impact-item">
             <dt>Research Output</dt>
-            <dd class="impact-value">9 Papers</dd>
+            <dd class="impact-value" data-count-to="9" data-suffix=" Papers">9 Papers</dd>
             <dd class="impact-caption">Published &amp; in prep across <em>ACS Cent. Sci.</em>, <em>PCCP</em>, <em>JCAMD</em>, <em>CMS</em>, <em>arXiv</em> &amp; <em>Nat. Catal.</em> (review)</dd>
           </div>
           <div class="impact-item">
@@ -131,13 +134,24 @@
 
             <h4>PB-Scale Distributed Spanner Pipeline, Unsupervised BSTS Anomaly Detection &amp; Agent-Native Observability</h4>
 
-            <figure class="art-frame art-banner" data-tilt="card">
-              <img src="assets/art-ml-systems.webp" width="1280" height="715" loading="lazy" alt="3D editorial visualization of petabyte-scale distributed telemetry strata compressing through an optical lens into a Bayesian structural time-series baseline wave with a highlighted chartreuse anomaly spike.">
-              <figcaption class="art-overlay">
-                <span class="art-chip">SPANNER 5 PB → 100 GB</span>
-                <span class="art-chip art-chip-accent">UNSUPERVISED BSTS ANOMALY DETECTION</span>
-              </figcaption>
-            </figure>
+            <!-- INTERACTIVE SIMPLIFIED ARCHITECTURE & ANOMALY FLOWCHART (NDA-SAFE PUBLIC OVERVIEW) -->
+            <div class="gcp-flow-shell" aria-label="Interactive simplified data compression and anomaly detection workflow">
+              <div class="gcp-flow-toolbar">
+                <div class="gcp-flow-title">
+                  <span class="gcp-live-dot" aria-hidden="true"></span>
+                  <span>INTERACTIVE SYSTEM FLOW · HOVER STAGES OR TEST ANOMALY PATTERNS</span>
+                </div>
+                <div class="gcp-mode-pills" role="tablist" aria-label="Select anomaly type to simulate">
+                  <button type="button" class="gcp-mode-pill is-active" role="tab" aria-selected="true" data-gcp-mode="spike">Point Spike</button>
+                  <button type="button" class="gcp-mode-pill" role="tab" aria-selected="false" data-gcp-mode="drift">Trend Drift</button>
+                  <button type="button" class="gcp-mode-pill" role="tab" aria-selected="false" data-gcp-mode="shift">Level Shift</button>
+                </div>
+              </div>
+              <div class="gcp-canvas-wrap">
+                <canvas id="gcp-flow-canvas" aria-label="Animated 4-stage pipeline showing 5 PB raw telemetry compressed 50,000x into 100 GB behavioral fingerprints, scored by an unsupervised Bayesian time-series model to detect anomalies and accelerate on-call debugging from hours to under 5 minutes"></canvas>
+              </div>
+              <p class="gcp-flow-note" id="gcp-flow-note"><strong>Point Spike:</strong> Unsupervised BSTS flags a sudden latency/idle-wait burst above the learned rhythm—pinpointing <em>who</em>, <em>where</em>, and <em>what</em> changed in &lt;5 min instead of hours of manual log hunting.</p>
+            </div>
 
             <ol class="system-pipeline" role="list" aria-label="Google Cloud ML observability data flow">
               <li>
@@ -429,10 +443,15 @@
             </div>
           </div>
 
-          <div class="eval-gate-strip" aria-label="Two-stage acceptance protocol">
-            <div><span>STAGE 01</span><strong>Deterministic Verifier</strong></div>
-            <span class="gate-arrow" aria-hidden="true">→</span>
-            <div><span>STAGE 02</span><strong>Rubric Judge + Blockers</strong></div>
+          <div class="fp-sim-shell" aria-label="Live two-stage agent verification filter">
+            <div class="fp-sim-head">
+              <span>HOW AGENT EVALUATION WORKS · 2-STAGE VERIFICATION</span>
+              <span class="fp-sim-badge">27.4% Top Pass Rate</span>
+            </div>
+            <div class="fp-sim-wrap">
+              <canvas id="fp-sim-canvas" aria-label="Animated verification pipeline showing autonomous physics agent rollouts tested in a Docker sandbox, filtered by deterministic code verifiers and anti-reward-hacking rubric gates"></canvas>
+            </div>
+            <p class="fp-sim-caption">Isolated virtual lab runs each AI agent’s physics code, auto-checks conservation laws &amp; numerical benchmarks, and blocks reward-hacking shortcuts.</p>
           </div>
 
           <div class="authored-tasks">
@@ -492,17 +511,23 @@
 
           <div class="hb-sim-shell">
             <div class="hb-sim-toolbar">
-              <button type="button" class="hb-fire-btn" id="hb-fire-btn">
-                <span aria-hidden="true">⚡</span> Fire Flash-Quench
+              <button type="button" class="hb-fire-btn" id="hb-fire-btn" data-magnetic>
+                <span aria-hidden="true">⚡</span> Fire Light Pulse
               </button>
               <div class="hb-yield-readout" aria-live="polite">
-                <span class="hb-metric-good">Yield <strong id="hb-yield-val">99%</strong></span>
-                <span class="hb-metric-loss">Short-circuit <strong id="hb-loss-val">1%</strong></span>
+                <span class="hb-metric-good">Yield <strong id="hb-yield-val">97%</strong></span>
+                <span class="hb-metric-loss">Short-circuit <strong id="hb-loss-val">3%</strong></span>
               </div>
             </div>
 
+            <div class="hb-presets" role="group" aria-label="Quick physical regime presets">
+              <button type="button" class="hb-preset-btn is-active" data-urep="1.60" data-rl="10.0">Optimal Design (97%)</button>
+              <button type="button" class="hb-preset-btn" data-urep="0.40" data-rl="10.0">Weak Repulsion (Fails)</button>
+              <button type="button" class="hb-preset-btn" data-urep="1.60" data-rl="5.5">Short-Circuit Gate</button>
+            </div>
+
             <div class="hb-canvas-wrap">
-              <canvas id="hb-sim-canvas" width="520" height="240" aria-label="Interactive 7-site redox landscape simulator showing hot-hole and cold-hole transfer pathways"></canvas>
+              <canvas id="hb-sim-canvas" aria-label="Interactive 7-site redox landscape simulator showing hot-hole and cold-hole transfer pathways"></canvas>
               <div class="hb-tooltip" id="hb-tooltip" hidden></div>
             </div>
 
@@ -587,11 +612,19 @@
               <span>RL POLICY TRAJECTORY · SCRUB WITH MOUSE</span>
               <span class="rl-step-badge" id="rl-step-badge">Step 100k</span>
             </div>
-            <canvas id="egfr-rl-canvas" width="460" height="148" aria-label="Interactive ChemBERTa REINFORCE training curve from 0 to 100,000 steps"></canvas>
+            <div class="rl-canvas-wrap">
+              <canvas id="egfr-rl-canvas" aria-label="Interactive ChemBERTa REINFORCE training curve from 0 to 100,000 steps"></canvas>
+            </div>
             <div class="rl-readout-strip">
-              <div><span>Reward R</span><strong id="rl-reward-val">0.50</strong></div>
-              <div><span>vs MLM (0.34)</span><strong id="rl-gain-val">+45.7%</strong></div>
-              <div><span>Vina 1M17</span><strong id="rl-vina-val">−9.20 kcal/mol</strong></div>
+              <div><span>Composite R</span><strong id="rl-reward-val">0.50</strong></div>
+              <div><span>vs Prior (0.34)</span><strong id="rl-gain-val">+45.8%</strong></div>
+              <div><span>Docking (1M17)</span><strong id="rl-vina-val">−9.20 kcal/mol</strong></div>
+            </div>
+            <div class="rl-objectives-strip" aria-label="4-objective drug optimization balance">
+              <div class="rl-obj-item"><span>Potency (pIC<sub>50</sub>)</span><i class="rl-obj-track"><b id="rl-obj-pot" style="width:86%"></b></i></div>
+              <div class="rl-obj-item"><span>Drug-likeness (QED)</span><i class="rl-obj-track"><b id="rl-obj-qed" style="width:74%"></b></i></div>
+              <div class="rl-obj-item"><span>Synth. Access (SA)</span><i class="rl-obj-track"><b id="rl-obj-sa" style="width:66%"></b></i></div>
+              <div class="rl-obj-item"><span>Scaffold Novelty</span><i class="rl-obj-track"><b id="rl-obj-nov" style="width:80%"></b></i></div>
             </div>
           </div>
 
@@ -633,16 +666,26 @@
               <button type="button" class="defect-pill" role="tab" aria-selected="false" data-defect="stonewales">Stone–Wales</button>
               <button type="button" class="defect-pill is-active" role="tab" aria-selected="true" data-defect="si4">Si₄–Graphene</button>
             </div>
-            <div class="defect-bars">
-              <div class="defect-bar-row">
-                <span>MACE-MPA-0</span>
-                <div class="defect-track"><div class="defect-fill defect-fill-base" id="defect-bar-base" style="width: 82%"></div></div>
-                <strong id="defect-val-base">427.5 meV/Å</strong>
+            <div class="defect-stage">
+              <div class="defect-motif-wrap" title="Hover over the 3D atomic lattice to rotate and inspect">
+                <canvas id="defect-motif-canvas" aria-label="Interactive 3D atomic motif preview for the selected graphene defect family"></canvas>
+                <div class="defect-atom-legend" aria-hidden="true">
+                  <span><i class="atom-c"></i>C</span>
+                  <span><i class="atom-si"></i>Defect/Si</span>
+                  <span><i class="atom-li"></i>Li⁺</span>
+                </div>
               </div>
-              <div class="defect-bar-row">
-                <span>Fine-tuned</span>
-                <div class="defect-track"><div class="defect-fill defect-fill-ft" id="defect-bar-ft" style="width: 50%"></div></div>
-                <strong id="defect-val-ft">258.5 meV/Å</strong>
+              <div class="defect-bars">
+                <div class="defect-bar-row">
+                  <span>MACE-MPA-0</span>
+                  <div class="defect-track"><div class="defect-fill defect-fill-base" id="defect-bar-base" style="width: 82%"></div></div>
+                  <strong id="defect-val-base">427.5 meV/Å</strong>
+                </div>
+                <div class="defect-bar-row">
+                  <span>Fine-tuned</span>
+                  <div class="defect-track"><div class="defect-fill defect-fill-ft" id="defect-bar-ft" style="width: 50%"></div></div>
+                  <strong id="defect-val-ft">258.5 meV/Å</strong>
+                </div>
               </div>
             </div>
             <div class="defect-meta-footer">
@@ -769,8 +812,45 @@
         <div class="music-intro">
           <p class="eyebrow">BEYOND RESEARCH</p>
           <h3>Another kind<br>of keyboard.</h3>
-          <p>20+ years at the piano, a music minor at Emory, and concert repertoire practiced alongside Ph.D. research—plus 5+ years studying derivatives markets.</p>
+          <p>20+ years at the piano, a music minor at Emory, and four years studying with <strong>Prof. Ieva Jokubaviciute</strong> at Duke—culminating in my <strong>November 2026 Graduation Solo Recital</strong> at Nelson Music Room—plus 5+ years studying derivatives markets.</p>
         </div>
+
+        <!-- FEATURED: GRADUATION SOLO RECITAL (NOV 30, 2026) -->
+        <figure class="performance performance-featured">
+          <div class="performance-kicker">
+            <span>GRADUATION SOLO RECITAL · NOV 30, 2026</span>
+            <span>NELSON MUSIC ROOM · DUKE</span>
+          </div>
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/RQ1VTlzwr9k" title="Xiao Huang — Graduation Piano Solo Recital (Nov 30, 2026, Duke Nelson Music Room)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <figcaption>
+            <div>
+              <p>Graduation Piano Solo Recital</p>
+              <span>Bach · Beethoven · Chopin · Ginastera · Liszt</span>
+            </div>
+            <a href="https://youtu.be/RQ1VTlzwr9k" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          </figcaption>
+
+          <details class="recital-program">
+            <summary>Concert program &amp; official recital poster</summary>
+            <div class="recital-program-body">
+              <button type="button" class="poster-thumb-btn" id="open-poster-btn" aria-label="View full-size Graduation Recital concert poster">
+                <img src="assets/graduation-recital-poster.webp" width="1100" height="1556" loading="lazy" alt="Duke University Department of Music Graduation Recital poster for Xiao Huang, Monday November 30, 2026 at Nelson Music Room.">
+                <span class="poster-zoom-badge">Enlarge poster ↗</span>
+              </button>
+              <ol class="recital-repertoire">
+                <li><strong>J. S. Bach</strong><span>Italian Concerto in F major, BWV 971 · <em>I. Allegro</em></span></li>
+                <li><strong>L. van Beethoven</strong><span>Sonata No. 17 in D minor, Op. 31 No. 2 “Tempest” · <em>I. Largo – Allegro</em></span></li>
+                <li><strong>F. Chopin</strong><span>Étude in C minor, Op. 10 No. 12 “Revolutionary”</span></li>
+                <li><strong>A. Ginastera</strong><span>Danzas Argentinas, Op. 2 · <em>II. Danza de la moza donosa</em></span></li>
+                <li><strong>F. Liszt</strong><span>Two Concert Études, S. 145 · <em>No. 2 “Gnomenreigen”</em></span></li>
+              </ol>
+            </div>
+          </details>
+        </figure>
+
+        <!-- SPRING 2026 RECITAL -->
         <figure class="performance">
           <div class="video-frame">
             <iframe src="https://www.youtube-nocookie.com/embed/-3S4Jgm92Fo" title="Xiao Huang — Spring 2026 piano recital: Liszt, Gnomenreigen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -1103,5 +1183,12 @@
       </div>
     </section>
   </main>
+
+  <dialog id="poster-lightbox" class="poster-lightbox" aria-label="Graduation Recital concert poster">
+    <div class="poster-lightbox-inner">
+      <button type="button" class="poster-close-btn" id="close-poster-btn" aria-label="Close poster view">Close ×</button>
+      <img src="assets/graduation-recital-poster.webp" width="1100" height="1556" alt="Full-size Duke University Department of Music Graduation Recital poster for Xiao Huang, November 30, 2026.">
+    </div>
+  </dialog>
 </body>
 </html>
