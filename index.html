@@ -1,1194 +1,1604 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142a38">
-  <meta name="description" content="Xiao Huang — Chemistry Ph.D. candidate & ECE M.S. student at Duke University (Expected Feb 2027), former Google Cloud SWE Ph.D. Intern. Bridging PB-scale ML systems, autonomous scientific AI agents (FrontierPhysics, OpenPhysics-Bench), and AI for Science.">
-  <meta property="og:title" content="Xiao Huang — ML Systems, AI Agents & AI for Science">
-  <meta property="og:description" content="Duke Chemistry Ph.D. & ECE M.S. · Ex-Google Cloud AI Infrastructure Intern · Co-author of FrontierPhysics (Artificial Analysis Intelligence Index v5.1) and 9 papers in AI for Science.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://xiaohuang-6.github.io/">
-  <link rel="canonical" href="https://xiaohuang-6.github.io/">
-  <title>Xiao Huang — ML Systems, AI Agents &amp; AI for Science</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142a38'/%3E%3Cpath d='M8 8L24 24M24 8L8 24' stroke='%23ddf281' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#top" aria-label="Xiao Huang, back to top">
-        <span class="monogram" aria-hidden="true">xh<span>↗</span></span>
-        <span>Xiao Huang</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>
-        Menu <span aria-hidden="true">+</span>
-      </button>
-      <nav id="site-nav" aria-label="Main navigation">
-        <a href="#experience">Experience</a>
-        <a href="#work">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#about">About</a>
-        <a href="assets/Xiao_Huang_CV_Public.pdf" target="_blank" rel="noopener noreferrer">CV <span class="sr-only">(PDF, opens in a new tab)</span></a>
-        <a class="nav-contact" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-    <div class="scroll-progress" aria-hidden="true"></div>
-  </header>
-
-  <main id="main">
-    <!-- HERO WITH INTERACTIVE MOLECULAR FIELD CANVAS -->
-    <div class="hero-stage" id="top">
-      <canvas id="hero-field-canvas" class="hero-field-canvas" aria-hidden="true"></canvas>
-      <section class="hero wrap" aria-labelledby="hero-heading">
-        <div class="hero-photos">
-          <figure class="hero-photo portrait-photo" data-tilt="subtle">
-            <img src="assets/xiao-portrait.webp" width="1100" height="1650" fetchpriority="high" alt="Portrait of Xiao Huang wearing a navy suit.">
-            <figcaption><span>01 / RESEARCH &amp; ENGINEERING</span><span>Xiao Huang</span></figcaption>
-          </figure>
-          <figure class="hero-photo piano-photo" data-tilt="subtle">
-            <img src="assets/xiao-at-the-piano.webp" width="1200" height="1184" alt="Xiao Huang seated at a grand piano in a recording room.">
-            <figcaption><span>02 / LIFE BEYOND THE LAB</span><span>At the piano</span></figcaption>
-          </figure>
-        </div>
-
-        <div class="introduction-grid">
-          <div data-reveal>
-            <p class="eyebrow">ML SYSTEMS · AI AGENTS · AI FOR SCIENCE</p>
-            <h1 id="hero-heading">
-              <span class="line-mask"><span>Hi, I’m</span></span>
-              <span class="line-mask"><span><em>Xiao Huang.</em></span></span>
-            </h1>
-            <p class="field-cue" aria-hidden="true">
-              <span class="cue-dot"></span>
-              <span>Interactive lattice field · move cursor or click to excite</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Xiao Huang — ML systems, scientific AI &amp; computational chemistry</title>
+    <meta
+      name="description"
+      content="Xiao Huang, Chemistry PhD candidate and ECE master’s student at Duke. Research on scientific AI agents, charge transport in proteins, and ML systems at Google Cloud."
+    />
+    <link rel="canonical" href="https://xiaohuang-6.github.io/" />
+    <meta property="og:title" content="Xiao Huang — Research &amp; engineering" />
+    <meta
+      property="og:description"
+      content="Scientific AI agents, computational chemistry and ML infrastructure. Duke University and Google Cloud."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://xiaohuang-6.github.io/" />
+    <meta property="og:image" content="https://xiaohuang-6.github.io/assets/preview.jpg" />
+    <meta property="og:image:alt" content="Xiao Huang, Duke University · EGFR kinase bound to erlotinib" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=20261225" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Xiao Huang",
+        "url": "https://xiaohuang-6.github.io/",
+        "image": "https://xiaohuang-6.github.io/assets/xiao-portrait.webp",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Duke University" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Emory University" },
+        "sameAs": [
+          "https://github.com/xiaohuang-6",
+          "https://www.linkedin.com/in/xiao-huang-684961196/",
+          "https://scholars.duke.edu/person/xiao.huang",
+          "https://scholar.google.com/citations?user=Xtf07y4AAAAJ"
+        ]
+      }
+    </script>
+    <script defer src="script.js?v=20261225"></script>
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Xiao Huang, home"
+          ><span class="avatar"
+            ><img src="assets/xiao-portrait.webp" alt="" width="1100" height="1650" /></span
+          >Xiao Huang</a
+        >
+        <button
+          id="menu"
+          class="js-only round"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <svg
+            class="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </button>
+        <nav aria-label="Main" id="navigation">
+          <a href="#top" aria-current="location">Home</a>
+          <a href="#work">Work</a>
+          <a href="#publications">Publications</a>
+          <a href="#about">About</a>
+        </nav>
+        <a class="button contact" href="#contact"
+          >Get in touch
+          <svg
+            class="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div class="wrap hero">
+          <div class="bio">
+            <p class="eyebrow status"><i></i> Open to roles in 2027</p>
+            <h1>Xiao Huang<span>.</span></h1>
+            <p class="lead">I build ML systems and evaluate AI agents for scientific research.</p>
+            <p class="summary">
+              I’m a Chemistry PhD candidate and ECE master’s student at <strong>Duke University</strong>. I
+              built ML infrastructure during my software engineering internship at
+              <strong>Google Cloud</strong>.
             </p>
-          </div>
-          <div class="introduction-copy" data-reveal style="--reveal-delay: 90ms">
-            <p>I’m a <strong>Ph.D. Candidate in Chemistry</strong> and <strong>M.S. student in Electrical &amp; Computer Engineering (ECE)</strong> at <strong>Duke University</strong> (Expected Feb 2027), originally from Beijing, China, with a B.S. in Chemistry and Minor in Music from <strong>Emory University</strong>.</p>
-            <p>My work bridges <strong>PB-scale ML systems</strong>, <strong>autonomous scientific AI agents</strong>, and <strong>computational molecular science</strong>—from productionizing real-time anomaly detection at <strong>Google Cloud</strong> to building frontier agent benchmarks (<strong>FrontierPhysics</strong>, adopted in the Artificial Analysis Intelligence Index v5.1) and designing proteins, drugs, and battery materials.</p>
-            <div class="hero-actions">
-              <a class="button button-dark" href="#work" data-magnetic>Explore my work <span aria-hidden="true">↓</span></a>
-              <a class="text-link" href="assets/Xiao_Huang_CV_Public.pdf" download>Download CV <span aria-hidden="true">↓</span><span class="sr-only"> (public PDF)</span></a>
-              <a class="text-link secondary-link" href="https://scholar.google.com/citations?user=Xtf07y4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            <div class="actions">
+              <a class="button primary" href="#work"
+                >Explore my work
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" /></svg
+              ></a>
+              <a class="button" href="assets/Xiao_Huang_CV_Public.pdf" download
+                ><svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 15V3" />
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" />
+                </svg>
+                Download CV</a
+              >
+            </div>
+            <div class="social">
+              <a href="https://scholar.google.com/citations?user=Xtf07y4AAAAJ&amp;hl=en"
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"
+                  />
+                </svg>
+                Google Scholar</a
+              >
+              <a href="https://github.com/xiaohuang-6"
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  />
+                </svg>
+                GitHub</a
+              >
+              <a href="https://www.linkedin.com/in/xiao-huang-684961196/"
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <rect width="24" height="24" rx="3" />
+                  <path
+                    fill="white"
+                    d="M4 9h3v11H4zm1.5-5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 1 1 0-3.5M10 9h3v1.5C15 7.6 20 8 20 13v7h-3v-6c0-3.2-4-3-4 0v6h-3z"
+                  />
+                </svg>
+                LinkedIn</a
+              >
             </div>
           </div>
+          <figure class="figure">
+            <div class="plate">
+              <svg class="orbit" viewBox="0 0 600 540" fill="none" aria-hidden="true">
+                <g transform="translate(300 270) rotate(-24)">
+                  <ellipse rx="306" ry="165" />
+                  <ellipse rx="314" ry="172" stroke-dasharray="1 5" />
+                  <circle r="241" stroke-dasharray="2 6" />
+                  <circle r="217" />
+                  <g class="satellites">
+                    <circle cx="241" r="4" />
+                    <circle cy="-241" r="3" />
+                    <circle cx="-241" r="3" />
+                  </g>
+                  <circle cx="-306" r="5" fill="#5788ff" />
+                  <circle cx="306" r="4" fill="#386bee" />
+                </g>
+                <path
+                  d="M34 140h12m-6-6v12m507 223h12m-6-6v12M110 452h10m-5-5v10M509 79h10m-5-5v10"
+                  stroke="#85aaf3"
+                />
+              </svg>
+              <div id="model">
+                <img
+                  src="assets/egfr.webp"
+                  alt="Blue ribbon model of the EGFR kinase domain with erlotinib in gold"
+                  width="1800"
+                  height="1800"
+                  fetchpriority="high"
+                />
+                <canvas
+                  hidden
+                  aria-label="Interactive EGFR model. Use arrow keys to rotate and Home to reset."
+                  tabindex="0"
+                ></canvas>
+              </div>
+              <div class="callout" aria-hidden="true">
+                <span>Erlotinib</span
+                ><svg viewBox="0 0 150 64">
+                  <path d="M0 4 H86 L145 59" />
+                  <circle cx="145" cy="59" r="3" />
+                </svg>
+              </div>
+            </div>
+            <figcaption>
+              <a href="#egfr-rl" title="Read about EGFR drug design"
+                ><b>Fig. 01</b> EGFR kinase <span>·</span> 1M17</a
+              >
+              <button class="js-only" id="rotate">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m15.194 13.707 3.814 1.86-1.86 3.814" />
+                  <path d="M16.472 7.528A5 10 0 1 0 13 21.798" />
+                  <path d="M21.798 11A10 5 0 1 0 19 15.57" />
+                </svg>
+                <span>Rotate in 3D</span>
+              </button>
+              <button hidden id="reset" aria-label="Reset model">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+              </button>
+            </figcaption>
+            <p role="status" class="sr" id="model-status"></p>
+          </figure>
         </div>
-
-        <div class="role-strip" data-reveal>
-          <span class="eyebrow">ROLES OF INTEREST</span>
-          <p>Software Engineer (AI/ML) <span>/</span> Research Scientist <span>/</span> Research Engineer</p>
-          <span class="role-note">ML Infrastructure · Autonomous Scientific Agents · AI for Science · AI Safety</span>
+      </div>
+      <section class="wrap block" id="work" aria-labelledby="selected">
+        <div class="section-title">
+          <h2 id="selected">Selected work</h2>
+          <div class="filters js-only" aria-label="Filter work" role="group" data-list=".project">
+            <button aria-pressed="true" data-filter="all">All</button>
+            <button aria-pressed="false" data-filter="agents">AI agents</button>
+            <button aria-pressed="false" data-filter="systems">ML systems</button>
+            <button aria-pressed="false" data-filter="science">AI for science</button>
+          </div>
         </div>
-
-        <dl class="impact-strip" aria-label="Selected highlights" data-reveal>
-          <div class="impact-item">
-            <dt>Google Cloud AI Infra</dt>
-            <dd class="impact-value" data-count-to="50000" data-format="comma" data-suffix="×">50,000×</dd>
-            <dd class="impact-caption">Spanner log reduction (5 PB → 100 GB) &amp; outage triage slashed from hours to &lt;5 min</dd>
-          </div>
-          <div class="impact-item">
-            <dt>Frontier AI Evaluation</dt>
-            <dd class="impact-value">Index v5.1</dd>
-            <dd class="impact-caption">FrontierPhysics adopted into Artificial Analysis Intelligence Index v5.1 (replacing CritPt v2)</dd>
-          </div>
-          <div class="impact-item">
-            <dt>Research Output</dt>
-            <dd class="impact-value" data-count-to="9" data-suffix=" Papers">9 Papers</dd>
-            <dd class="impact-caption">Published &amp; in prep across <em>ACS Cent. Sci.</em>, <em>PCCP</em>, <em>JCAMD</em>, <em>CMS</em>, <em>arXiv</em> &amp; <em>Nat. Catal.</em> (review)</dd>
-          </div>
-          <div class="impact-item">
-            <dt>Dual Training · Duke</dt>
-            <dd class="impact-value">Ph.D. + M.S.</dd>
-            <dd class="impact-caption">Chemistry Ph.D. &amp; ECE M.S. (Expected Feb 2027) · Ex-Google &amp; Deep Potential</dd>
-          </div>
-        </dl>
+        <div class="projects" id="coordinates">
+          <a href="#frontierphysics" aria-haspopup="dialog" class="project featured" data-tags="agents">
+            <div class="cover">
+              <img loading="lazy" src="assets/frontier.webp" width="1120" height="616" alt="" />
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">AI agents</span>
+              <h3>FrontierPhysics</h3>
+              <p>
+                I turned two of my papers into research tasks for a benchmark now in the Artificial Analysis
+                Intelligence Index.
+              </p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+          <a href="#google-internship" aria-haspopup="dialog" class="project featured" data-tags="systems">
+            <div class="cover">
+              <img loading="lazy" src="assets/stack.webp" width="1120" height="616" alt="" />
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">ML systems · Google Cloud</span>
+              <h3>Faster outage diagnosis</h3>
+              <p>
+                I built a system that cut 5 PB of logs to 100 GB and shortened outage triage from hours to
+                under five minutes.
+              </p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+          <a href="#hole-bifurcation" aria-haspopup="dialog" class="project featured" data-tags="science">
+            <div class="cover">
+              <img loading="lazy" src="assets/helix.webp" width="1120" height="616" alt="" />
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">PhD thesis · Protein design</span>
+              <h3>How proteins route charge</h3>
+              <p>
+                I modeled charge transfer as a Markov chain to find efficient pathways across 130,000
+                simulated networks.
+              </p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+          <a href="#openphysics-bench" aria-haspopup="dialog" class="project compact" data-tags="agents">
+            <div class="symbol">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="m16 16-1.9-1.9" />
+              </svg>
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">Expert review</span>
+              <h3>OpenPhysics-Bench</h3>
+              <p>How do we grade an agent when nobody knows the best answer?</p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+          <a href="#battery-mlip" aria-haspopup="dialog" class="project compact" data-tags="science">
+            <div class="symbol">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                />
+                <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+              </svg>
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">Battery materials</span>
+              <h3>Lithium on graphene</h3>
+              <p>Testing how well a learned force field handles defects in a battery material.</p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+          <a href="#egfr-rl" aria-haspopup="dialog" class="project compact" data-tags="science">
+            <div class="symbol">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="1" />
+                <path
+                  d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5"
+                />
+                <path
+                  d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5"
+                />
+              </svg>
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">Drug discovery</span>
+              <h3>Molecular design for EGFR</h3>
+              <p>Using reinforcement learning to balance four competing goals in drug design.</p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+          <a
+            href="#agentic-mekinetics"
+            aria-haspopup="dialog"
+            class="project compact"
+            data-tags="systems agents science"
+          >
+            <div class="symbol">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="8" height="8" x="3" y="3" rx="2" />
+                <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+                <rect width="8" height="8" x="13" y="13" rx="2" />
+              </svg>
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">Scientific software</span>
+              <h3>Agentic MEKinetics</h3>
+              <p>A tool that translates research questions into reproducible charge-transfer simulations.</p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+          <a
+            href="#deep-potential-internship"
+            aria-haspopup="dialog"
+            class="project compact"
+            data-tags="systems science"
+          >
+            <div class="symbol">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"
+                />
+                <path d="M6.453 15h11.094" />
+                <path d="M8.5 2h7" />
+              </svg>
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">Deep Potential</span>
+              <h3>Covalent Uni-FEP</h3>
+              <p>Automating free-energy calculations for covalent drug candidates in commercial software.</p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+          <a href="#autosolvate" aria-haspopup="dialog" class="project compact" data-tags="systems science">
+            <div class="symbol">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05"
+                />
+                <path
+                  d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"
+                />
+              </svg>
+            </div>
+            <div class="blurb">
+              <span class="eyebrow">Open source</span>
+              <h3>AutoSolvate</h3>
+              <p>A Python toolkit for setting up quantum chemistry calculations in solution.</p>
+            </div>
+            <span class="go"
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></span>
+          </a>
+        </div>
       </section>
-    </div>
-
-    <!-- 01 INDUSTRY EXPERIENCE -->
-    <section id="experience" class="experience-section section" aria-labelledby="experience-heading">
-      <div class="wrap experience-grid">
-        <div class="experience-intro" data-reveal>
-          <p class="eyebrow"><span class="section-number">01</span> INDUSTRY EXPERIENCE</p>
-          <h2 id="experience-heading">Production ML &amp;<br>scientific software.</h2>
-          <p>Petabyte-scale cloud observability and unsupervised time-series ML at Google, and commercial free-energy simulation software at Deep Potential.</p>
+      <section class="wrap block" id="publications" aria-labelledby="pubtitle">
+        <div class="section-title">
+          <h2 id="pubtitle">Publications</h2>
+          <a class="link" href="https://scholar.google.com/citations?user=Xtf07y4AAAAJ&amp;hl=en"
+            >Google Scholar
+            <svg
+              class="icon"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" /></svg
+          ></a>
         </div>
-
-        <div class="experience-list">
-          <article class="experience-item internship-case" id="google-internship" data-reveal>
-            <div class="internship-heading">
+        <div class="filters js-only" aria-label="Filter publications" role="group" data-list=".paper">
+          <button data-filter="all" aria-pressed="true">All <span>9</span></button>
+          <button data-filter="lead" aria-pressed="false">First or corresponding <span>4</span></button>
+          <button data-filter="agents" aria-pressed="false">AI agents <span>2</span></button>
+          <button data-filter="ml" aria-pressed="false">Machine learning <span>4</span></button>
+          <button data-filter="biophysics" aria-pressed="false">Chemistry <span>5</span></button>
+        </div>
+        <div class="papers">
+          <article class="paper" data-tags="agents">
+            <span class="year">2026</span>
+            <div>
+              <div class="venue">arXiv preprint · 2612.18501</div>
+              <h3>
+                <a href="https://arxiv.org/abs/2612.18501" rel="noopener noreferrer" target="_blank"
+                  >OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics ↗</a
+                >
+              </h3>
+              <p>Yixiong Chen, Yue Ma, Shujia Liang, Bo Liu, …, <strong>Xiao Huang</strong>, et al.</p>
+            </div>
+            <div class="attribution">
+              Expert reviewer
               <div>
-                <h3 class="google-heading">
-                  <img src="assets/google-g.png" width="36" height="36" alt="" loading="lazy">
-                  Google LLC
-                </h3>
-                <p class="experience-team">GCP AI Infrastructure (ML Productionization)</p>
-                <p class="experience-role">Software Engineering Ph.D. Intern · May 2026 – Aug 2026 · Kirkland, WA</p>
+                <a href="https://arxiv.org/pdf/2612.18501" rel="noopener noreferrer" target="_blank">PDF ↗</a>
+                <a
+                  href="https://openrsi.foundation/openrsi-physics/"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Leaderboard ↗</a
+                >
+                <a
+                  href="https://github.com/OpenRSI-Foundation/openphysics-bench"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Code ↗</a
+                >
               </div>
-              <span class="experience-domain">GCP AI INFRA + ML SYSTEMS</span>
             </div>
-
-            <h4>PB-Scale Distributed Spanner Pipeline, Unsupervised BSTS Anomaly Detection &amp; Agent-Native Observability</h4>
-
-            <!-- INTERACTIVE SIMPLIFIED ARCHITECTURE & ANOMALY FLOWCHART (NDA-SAFE PUBLIC OVERVIEW) -->
-            <div class="gcp-flow-shell" aria-label="Interactive simplified data compression and anomaly detection workflow">
-              <div class="gcp-flow-toolbar">
-                <div class="gcp-flow-title">
-                  <span class="gcp-live-dot" aria-hidden="true"></span>
-                  <span>INTERACTIVE SYSTEM FLOW · HOVER STAGES OR TEST ANOMALY PATTERNS</span>
-                </div>
-                <div class="gcp-mode-pills" role="tablist" aria-label="Select anomaly type to simulate">
-                  <button type="button" class="gcp-mode-pill is-active" role="tab" aria-selected="true" data-gcp-mode="spike">Point Spike</button>
-                  <button type="button" class="gcp-mode-pill" role="tab" aria-selected="false" data-gcp-mode="drift">Trend Drift</button>
-                  <button type="button" class="gcp-mode-pill" role="tab" aria-selected="false" data-gcp-mode="shift">Level Shift</button>
-                </div>
-              </div>
-              <div class="gcp-canvas-wrap">
-                <canvas id="gcp-flow-canvas" aria-label="Animated 4-stage pipeline showing 5 PB raw telemetry compressed 50,000x into 100 GB behavioral fingerprints, scored by an unsupervised Bayesian time-series model to detect anomalies and accelerate on-call debugging from hours to under 5 minutes"></canvas>
-              </div>
-              <p class="gcp-flow-note" id="gcp-flow-note"><strong>Point Spike:</strong> Unsupervised BSTS flags a sudden latency/idle-wait burst above the learned rhythm—pinpointing <em>who</em>, <em>where</em>, and <em>what</em> changed in &lt;5 min instead of hours of manual log hunting.</p>
+          </article>
+          <article class="paper" data-tags="agents">
+            <span class="year">2026</span>
+            <div>
+              <div class="venue">arXiv preprint · 2611.06910</div>
+              <h3>
+                <a href="https://arxiv.org/abs/2611.06910" rel="noopener noreferrer" target="_blank"
+                  >FrontierPhysics: Evaluating Agents for End-to-End Physics Research ↗</a
+                >
+              </h3>
+              <p>Bingran You, Wenjun Ke, Ria Rosenauer, Bo Liu, …, <strong>Xiao Huang</strong>, et al.</p>
             </div>
+            <div class="attribution">
+              Task author
+              <div>
+                <a href="https://arxiv.org/pdf/2611.06910" rel="noopener noreferrer" target="_blank">PDF ↗</a>
+                <a href="https://github.com/benchflow-ai/benchflow" rel="noopener noreferrer" target="_blank"
+                  >BenchFlow ↗</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="paper" data-tags="biophysics">
+            <span class="year">In review</span>
+            <div>
+              <div class="venue">Manuscript under review</div>
+              <h3>
+                Interplay of stability and dynamics in the optimization of a highly proficient
+                <em>de novo</em> enzyme
+              </h3>
+              <p>
+                S. Bhattacharya, G. Adornato, Y. Chen, <strong>Xiao Huang</strong>, W. Mouloud, H. Jo, et al.
+              </p>
+            </div>
+            <div class="attribution">
+              Co-author
+              <div></div>
+            </div>
+          </article>
+          <article class="paper" data-tags="ml biophysics lead">
+            <span class="year">2026</span>
+            <div>
+              <div class="venue">Physical Chemistry Chemical Physics · 28, 11161–11170</div>
+              <h3>
+                <a href="https://doi.org/10.1039/D6CP00473C" rel="noopener noreferrer" target="_blank"
+                  >Designing multi-site charge-bifurcation networks in <em>de novo</em> proteins: a kinetic,
+                  statistical, and machine-learning approach ↗</a
+                >
+              </h3>
+              <p><strong>Xiao Huang</strong>, William F. DeGrado, Michael J. Therien, David N. Beratan</p>
+            </div>
+            <div class="attribution">
+              First author
+              <div></div>
+            </div>
+          </article>
+          <article class="paper" data-tags="biophysics lead">
+            <span class="year">2025</span>
+            <div>
+              <div class="venue">ACS Central Science · 11 (10), 1911–1920</div>
+              <h3>
+                <a href="https://doi.org/10.1021/acscentsci.5c00803" rel="noopener noreferrer" target="_blank"
+                  >Design of Light Driven Hole Bifurcating Proteins ↗</a
+                >
+              </h3>
+              <p>
+                <strong>Xiao Huang</strong>, Jonathon L. Yuly, Peng Zhang, William F. DeGrado, Michael J.
+                Therien, David N. Beratan
+              </p>
+            </div>
+            <div class="attribution">
+              First author
+              <div></div>
+            </div>
+          </article>
+          <article class="paper" data-tags="ml lead">
+            <span class="year">2026</span>
+            <div>
+              <div class="venue">Journal of Computer-Aided Molecular Design · 40, 50</div>
+              <h3>
+                <a href="https://doi.org/10.1007/s10822-025-00753-7" rel="noopener noreferrer" target="_blank"
+                  >A Large Language Model-Guided Reinforcement Learning Framework for EGFR Anticancer Drug
+                  Design ↗</a
+                >
+              </h3>
+              <p>Yuran Chai, <strong>Xiao Huang</strong></p>
+            </div>
+            <div class="attribution">
+              Corresponding author
+              <div>
+                <a
+                  href="https://github.com/xiaohuang-6/RL-LLM-GenAI-EGFR-De-Novo-Small-Drug-Molecule"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Code ↗</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="paper" id="battery-publication" data-tags="ml lead">
+            <span class="year">2027</span>
+            <div>
+              <div class="venue">Computational Materials Science · 276, 115133</div>
+              <h3>
+                <a
+                  href="https://doi.org/10.1016/j.commatsci.2026.115133"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Machine-learning interatomic potentials for battery materials: Defect-dependent lithium
+                  adsorption and local transferability on graphene ↗</a
+                >
+              </h3>
+              <p>Yuhan Sun, <strong>Xiao Huang</strong></p>
+            </div>
+            <div class="attribution">
+              Corresponding author · Equal contribution
+              <div>
+                <a
+                  href="https://github.com/xiaohuang-6/Li-MACE-Battery-Machine-Learning-Li-DFT"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Code &amp; Dataset ↗</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="paper" data-tags="biophysics">
+            <span class="year">2026</span>
+            <div>
+              <div class="venue">Journal of Inorganic Biochemistry · 276, 113191</div>
+              <h3>
+                <a
+                  href="https://doi.org/10.1016/j.jinorgbio.2025.113191"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >From single step hops to emergent biological phenomena ↗</a
+                >
+              </h3>
+              <p>
+                Andrew J. Smith, Cadmus D. Chen, Bochu Wang, <strong>Xiao Huang</strong>, Chenfengtao Zheng,
+                Youhyun Nam, David N. Beratan
+              </p>
+            </div>
+            <div class="attribution">
+              Co-author
+              <div></div>
+            </div>
+          </article>
+          <article class="paper" data-tags="ml biophysics">
+            <span class="year">2022</span>
+            <div>
+              <div class="venue">The Journal of Chemical Physics · 156, 124801</div>
+              <h3>
+                <a href="https://doi.org/10.1063/5.0084833" rel="noopener noreferrer" target="_blank"
+                  >AutoSolvate: A Toolkit for Automating Quantum Chemistry Design and Discovery of Solvated
+                  Molecules ↗</a
+                >
+              </h3>
+              <p>Eugen Hruska, Ariel Gale, <strong>Xiao Huang</strong>, Fang Liu</p>
+            </div>
+            <div class="attribution">
+              Co-author
+              <div>
+                <a href="https://github.com/Liu-group/AutoSolvate" rel="noopener noreferrer" target="_blank"
+                  >Code ↗</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
 
-            <ol class="system-pipeline" role="list" aria-label="Google Cloud ML observability data flow">
-              <li>
-                <span class="pipeline-step">01 / DISTRIBUTED SPANNER</span>
-                <strong>5 PB → 100 GB</strong>
-                <span>50,000× size reduction on GCE metadata telemetry</span>
-              </li>
-              <li>
-                <span class="pipeline-step">02 / UNSUPERVISED BSTS</span>
-                <strong>Behavioral baselines</strong>
-                <span>Multi-timescale &amp; regional anomaly detection in SQL</span>
-              </li>
-              <li>
-                <span class="pipeline-step">03 / FULL-STACK + AGENT</span>
-                <strong>API, UI &amp; SKILL.md</strong>
-                <span>Python API, TypeScript dashboard &amp; agent-native protocols</span>
-              </li>
-              <li>
-                <span class="pipeline-step">04 / PRODUCTION IMPACT</span>
-                <strong>Hours → &lt;5 min</strong>
-                <span>Proactive alerts &amp; L7+ adoption across GCP workloads</span>
-              </li>
-            </ol>
-
-            <ul class="experience-points cv-experience-points">
-              <li>Architected a <strong>distributed Spanner</strong> data aggregation pipeline to accelerate GCE metadata outage triage, achieving a <strong>50,000× size reduction (5 PB to 100 GB)</strong> to fuel a SQL-backed <strong>unsupervised ML</strong> anomaly detection system.</li>
-              <li>Trained and tuned an <strong>unsupervised Bayesian Structural Time Series (BSTS)</strong> model to build <strong>real-time client behavioral baselines</strong>, detecting multi-timescale and region-based anomalies across analytical resolutions.</li>
-              <li>Built a full-stack observability platform (<strong>Python API</strong>, <strong>TypeScript</strong> dashboard) with agent-native <strong><code>SKILL.md</code></strong> protocols, and <strong>productionized</strong> all components with automated testing, CI/CD pipelines, and continuous reliability monitoring.</li>
-              <li>Enabled <strong>proactive anomaly alerts</strong> for Google Cloud users while slashing on-call root-cause debugging <strong>from hours to &lt;5 min</strong>, driving adoption across broader GCP workloads by <strong>L7+ engineers</strong>.</li>
-            </ul>
-
-            <details class="implementation-details">
-              <summary>System design deep dive: aggregation, SQL-native BSTS inference &amp; observability</summary>
-              <div class="experience-contributions">
-                <div>
-                  <h5>Cardinality-controlled Spanner aggregation</h5>
-                  <p>Consolidated raw action and attempt logs into compact transaction behavioral fingerprints grouped by client, caller, region, and fixed time windows. Bounded high-cardinality dimensions while preserving representative transactions for rapid drill-down, using parallelized batched execution to control shuffle memory and I/O.</p>
-                </div>
-                <div>
-                  <h5>Interpretable behavioral baselines (BSTS)</h5>
-                  <p>Partnered with on-call engineers to design domain-meaningful behavioral signals (such as idle/waiting-time fractions). Tuned unsupervised Bayesian Structural Time Series baselines capturing seasonality and regional patterns to separate genuine abrupt spikes and drift from benign workload variance.</p>
-                </div>
-                <div>
-                  <h5>In-database inference via SQL TVFs</h5>
-                  <p>Integrated BSTS scoring directly as a SQL table-valued function (TVF) next to pre-aggregated tables instead of exporting massive datasets out of storage, enabling interactive multi-resolution queries with predictable compute cost.</p>
-                </div>
-                <div>
-                  <h5>Full-stack UI &amp; agent-native SKILL.md</h5>
-                  <p>Decoupled a parameterized Python JSON API from a modular TypeScript/Canvas dashboard for interactive drill-down, while exposing custom <code>SKILL.md</code> protocols so AI coding/ops agents can autonomously query metrics and assist incident triage under CI/CD and reliability monitoring.</p>
-                </div>
+      <section id="about" class="wrap block">
+        <div class="personal">
+          <div>
+            <h2>About me</h2>
+            <p>
+              I’m from Beijing. I studied chemistry and music at Emory. At Duke, a question about how proteins
+              move electrical charge led me to write a simulator. Later, I turned that same problem into a
+              test for AI research agents.
+            </p>
+            <p>
+              Outside the lab, I’ve played classical piano for over 20 years. I also follow markets and have
+              traded stocks, options and futures for five years.
+            </p>
+            <div class="school">
+              <strong>Duke University</strong><span>Expected Feb 2027</span>
+              <p>PhD in Chemistry · MS in Electrical &amp; Computer Engineering</p>
+            </div>
+            <div class="school">
+              <strong>Emory University</strong><span>2021</span>
+              <p>BS in Chemistry · Minor in Music</p>
+            </div>
+            <details id="skills">
+              <summary>Technical skills</summary>
+              <p>
+                <strong>Software</strong> · Python, C++, TypeScript, SQL, Java, Bash, R, Docker, CI/CD,
+                Spanner, distributed and multi-GPU computing
+              </p>
+              <p>
+                <strong>Machine learning</strong> · PyTorch, Hugging Face, XGBoost, SHAP, Bayesian
+                optimization, reinforcement learning, agent evaluation and automated grading
+              </p>
+              <p>
+                <strong>Molecular modeling</strong> · RDKit, Vina, GROMACS, LAMMPS, MACE, VASP, Gaussian, ORCA
+              </p>
+            </details>
+            <a class="link" href="https://scholars.duke.edu/person/xiao.huang"
+              >Duke profile
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg
+            ></a>
+          </div>
+          <div class="recital" id="piano">
+            <div class="video">
+              <img
+                src="assets/xiao-at-the-piano.webp"
+                loading="lazy"
+                alt="Xiao seated at a grand piano"
+                width="1200"
+                height="1184"
+              />
+              <a
+                href="https://youtu.be/RQ1VTlzwr9k"
+                data-video="RQ1VTlzwr9k"
+                aria-label="Play graduation solo recital"
+                ><svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+                  /></svg
+              ></a>
+            </div>
+            <p class="now-playing" role="status" hidden></p>
+            <h3>My graduation solo recital</h3>
+            <p>Nelson Music Room, Duke · November 30, 2026</p>
+            <p>After four years studying with Ieva Jokubaviciute, I played my first solo recital at Duke.</p>
+            <div class="links">
+              <a href="https://youtu.be/RQ1VTlzwr9k"
+                >Watch on YouTube
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" /></svg></a
+              ><a href="https://www.youtube.com/watch?v=-3S4Jgm92Fo" data-video="-3S4Jgm92Fo"
+                >Spring recital · Liszt
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+                  /></svg
+              ></a>
+            </div>
+            <details>
+              <summary>Concert program and poster</summary>
+              <div class="program">
+                <a href="assets/graduation-recital-poster.webp"
+                  ><img
+                    src="assets/graduation-recital-poster.webp"
+                    loading="lazy"
+                    width="1100"
+                    height="1556"
+                    alt="Open full-size graduation recital poster"
+                /></a>
+                <ol>
+                  <li>Bach · Italian Concerto, BWV 971, I</li>
+                  <li>Beethoven · “Tempest” Sonata, Op. 31 No. 2, I</li>
+                  <li>Chopin · “Revolutionary” Étude, Op. 10 No. 12</li>
+                  <li>Ginastera · Danza de la moza donosa</li>
+                  <li>Liszt · Gnomenreigen</li>
+                </ol>
               </div>
             </details>
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="wrap">
+          <h2>Get in touch</h2>
+          <p>
+            I’m looking for research scientist, research engineer and ML software engineering roles starting
+            in 2027. I’d love to hear from teams working on scientific AI, agent safety or ML infrastructure.
+          </p>
+          <div class="email">
+            <a href="mailto:xhsean@outlook.com"
+              >xhsean@outlook.com
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg></a
+            ><button class="round js-only" id="copy" aria-label="Copy email address">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg></button
+            ><span role="status" id="copied"></span>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/xiao-huang-684961196/"
+              >LinkedIn
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg></a
+            ><a href="https://github.com/xiaohuang-6"
+              >GitHub
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" /></svg></a
+            ><a href="assets/Xiao_Huang_CV_Public.pdf"
+              >View CV
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                />
+                <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                <path d="M10 9H8" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" /></svg
+            ></a>
+          </div>
+          <details>
+            <summary>Other email addresses</summary>
+            <a href="mailto:sean.huangxiao@gmail.com">sean.huangxiao@gmail.com</a><br /><a
+              href="mailto:xiao.huang@alumni.emory.edu"
+              >xiao.huang@alumni.emory.edu</a
+            >
+          </details>
+          <footer>
+            © 2026 Xiao Huang
+            <a href="#top"
+              >Back to top
+              <svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m5 12 7-7 7 7" />
+                <path d="M12 19V5" /></svg
+            ></a>
+          </footer>
+        </div>
+      </section>
+      <div id="cases" class="wrap">
+        <article id="frontierphysics" class="case">
+          <p class="eyebrow">AI agents</p>
+          <h2>FrontierPhysics</h2>
+          <p class="byline">Task author and co-author · 2026</p>
 
-            <ul class="tags" aria-label="Google internship technologies">
-              <li>Distributed Spanner</li>
-              <li>Unsupervised BSTS</li>
-              <li>SQL TVFs</li>
-              <li>Python API + TypeScript</li>
-              <li>Agent SKILL.md</li>
-              <li>CI/CD &amp; Monitoring</li>
-            </ul>
-          </article>
-
-          <article class="experience-item internship-case" id="deep-potential-internship" data-reveal>
-            <div class="internship-heading">
-              <div>
-                <h3>Deep Potential Technology</h3>
-                <p class="experience-role">AI for Science Research Intern · Feb 2022 – Aug 2022 · Beijing, China</p>
-              </div>
-              <span class="experience-domain">FREE-ENERGY SIMULATION</span>
+          <p>
+            Could an agent recover a scientific result from a problem statement and raw inputs? I wrote two
+            tasks based on my work on charge transport in proteins and lithium on graphene. For each one, I
+            specified the inputs, built a Docker environment and wrote checks against hidden references.
+          </p>
+          <p>
+            I built a two-stage grading process. First, code checks the numerical results. Then an AI judge
+            applies a rubric written by domain experts. A submission can pass the numerical tests and still
+            fail if its reasoning doesn’t support its claims.
+          </p>
+          <div class="lab audit">
+            <h3>Where did the agents struggle?</h3>
+            <p>Select a failure mode to see an example.</p>
+            <div class="bars" role="group" aria-label="Failure modes">
+              <button aria-pressed="true" style="--v: 48%">Verification rigor <b>48%</b></button>
+              <button aria-pressed="false" style="--v: 34%">Physical intuition <b>34%</b></button>
+              <button aria-pressed="false" style="--v: 27%">Literature synthesis <b>27%</b></button>
+              <button aria-pressed="false" style="--v: 26%">Following instructions <b>26%</b></button>
             </div>
+            <p class="reading" aria-live="polite">
+              A solver and its test share the same faulty assumption. The test passes even when the answer is
+              wrong.
+            </p>
+            <small
+              >FrontierPhysics, Fig. 6 · 143 initially failed runs of GPT-6 Astra (xhigh), from 168 reviewed
+              runs. A run could have several labels.</small
+            >
+          </div>
+          <p>
+            Across the full benchmark, we evaluated <strong>4,364 runs from 22 models on 56 tasks</strong>.
+            The best configuration passed 27.4% of its runs. Artificial Analysis included FrontierPhysics in
+            its Intelligence Index v5.1.
+          </p>
 
-            <h4>Covalent Uni-FEP: Chemical-Accuracy Binding Affinity Engine for Small-Molecule Covalent Drugs</h4>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2611.06910">Read preprint ↗</a
+            ><a href="https://github.com/benchflow-ai/benchflow">BenchFlow ↗</a
+            ><a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+              >Index v5.1 ↗</a
+            >
+          </div>
+        </article>
+        <article id="google-internship" class="case">
+          <p class="eyebrow">ML systems · Google Cloud</p>
+          <h2>Faster outage diagnosis</h2>
+          <p class="byline">Software Engineering PhD Intern · Kirkland, WA · May–Aug 2026</p>
 
-            <ul class="experience-points cv-experience-points">
-              <li>Developed <strong>Covalent Uni-FEP</strong>, a physics-based free energy perturbation algorithm for <strong>small-molecule covalent drug</strong> binding affinity (potency/performance) evaluation, achieving benchmark errors within <strong>1 kcal/mol (chemical accuracy)</strong>.</li>
-              <li>Automated <strong>GROMACS</strong> ligand–protein topology and MD workflows via modular <strong>Python/Bash</strong> scripts, accelerating large-scale free energy simulations with <strong>multi-GPU</strong> domain decomposition and an <strong>RDKit</strong> reaction-tracking pipeline.</li>
-              <li>Authored core patent documentation and <strong>launched</strong> production-quality, version-controlled code in the commercial Hermite Uni-FEP release.</li>
-            </ul>
+          <p>
+            When a cloud service slows down, on-call engineers need to know which clients are affected and
+            when their behavior changed. I built a distributed Spanner pipeline that summarized requests by
+            client, region and time window. The resulting dataset was <strong>50,000 times smaller</strong>.
+          </p>
+          <div class="lab pipeline">
+            <h3>From raw logs to an alert</h3>
+            <div class="flow" role="group" aria-label="Pipeline stages">
+              <button aria-pressed="true">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                  <path d="M3 12a9 3 0 0 0 18 0" /></svg
+                ><b>5 PB</b>Raw logs</button
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+              <button aria-pressed="false">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"
+                  />
+                  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+                  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg
+                ><b>100 GB</b>Summaries</button
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+              <button aria-pressed="false">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                  <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /></svg
+                ><b>BSTS</b>Detect</button
+              ><svg
+                class="icon"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+              <button aria-pressed="false">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                  <path d="M22 8c0-2.3-.8-4.3-2-6" />
+                  <path
+                    d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+                  />
+                  <path d="M4 2C2.8 3.7 2 5.7 2 8" /></svg
+                ><b>&lt;5 min</b>Triage
+              </button>
+            </div>
+            <p class="stage" aria-live="polite">
+              Start with individual requests. At this scale, reading every log entry during an outage takes
+              too long.
+            </p>
+            <div class="switch" role="group" aria-label="Example anomaly">
+              <button aria-pressed="true">Spike</button><button aria-pressed="false">Drift</button
+              ><button aria-pressed="false">Level shift</button>
+            </div>
+            <svg
+              viewBox="0 0 500 160"
+              role="img"
+              aria-label="Illustrative client behavior over time. Orange marks values outside the expected range."
+            ></svg>
+            <div class="legend"><span>Expected range</span><span>Observed</span><span>Flagged</span></div>
+            <p class="reading" aria-live="polite">
+              A brief spike exceeds the usual range. Look for a short-lived incident.
+            </p>
+            <small
+              >Synthetic signals illustrate the logic. The chart uses a fixed band for clarity and contains no
+              production data.</small
+            >
+          </div>
+          <p>
+            I trained and tuned an unsupervised Bayesian structural time series (BSTS) model to learn normal
+            patterns at different time scales. I integrated scoring into SQL, so engineers could compare
+            regions without exporting logs.
+          </p>
+          <p>
+            I shipped the Python API, TypeScript dashboard and instructions for agent queries with automated
+            tests, CI/CD and monitoring. On-call diagnosis went from hours to
+            <strong>under five minutes</strong>.
+          </p>
 
-            <details class="implementation-details">
-              <summary>Engineering details: automated topology setup, multi-GPU scaling &amp; MBAR diagnostics</summary>
-              <div class="experience-contributions">
-                <div>
-                  <h5>End-to-end covalent topology automation</h5>
-                  <p>Built modular Python and Bash pipelines to prepare covalent inhibitor–protein complexes for GROMACS, automating ligand alignment, covalent warhead reaction tracking via RDKit, force-field assignment, and perturbation schedules.</p>
-                </div>
-                <div>
-                  <h5>Multi-GPU domain decomposition</h5>
-                  <p>Engineered domain-decomposed multi-GPU execution workflows on Slurm clusters, eliminating trajectory and energy discrepancies across compute nodes to support high-throughput pharmaceutical screening batches.</p>
-                </div>
-                <div>
-                  <h5>Convergence &amp; hydration failure analysis</h5>
-                  <p>Diagnosed free-energy convergence bottlenecks via MBAR energy decomposition, trajectory inspection, and binding-pocket hydration analysis, resolving edge-case sampling bugs across benchmark targets.</p>
-                </div>
-                <div>
-                  <h5>Patenting &amp; commercial launch</h5>
-                  <p>Authored core algorithm and workflow sections for patent filing and shipped reviewed, version-controlled modules with operational documentation into the commercial Hermite Uni-FEP software platform.</p>
-                </div>
-              </div>
+          <div class="links"><a href="assets/Xiao_Huang_CV_Public.pdf">View CV ↗</a></div>
+        </article>
+        <article id="hole-bifurcation" class="case">
+          <p class="eyebrow">PhD thesis · Protein design</p>
+          <h2>How proteins route charge</h2>
+          <p class="byline">First author · ACS Central Science, 2025 · PCCP, 2026</p>
+
+          <p>
+            Imagine two positive charges starting in the middle of a protein after a flash of light. Each is a
+            missing electron, called a <em>hole</em>. We want one to travel along each branch so the protein
+            can store energy from light. If both take the easier route, energy is wasted.
+          </p>
+          <p>
+            I treated every possible placement of the two holes as a state in a continuous-time Markov chain.
+            Each hop connects two states. My solver tracks the probability of finding the holes in each state
+            as time passes.
+          </p>
+          <div class="lab kinetics">
+            <h3>Send two holes down separate paths</h3>
+            <p>
+              Run a light pulse, then try reducing the repulsion between the holes. Circle fill shows the
+              average number of holes at each site.
+            </p>
+            <div class="network" aria-hidden="true"></div>
+            <div class="kin-labels"><span>Hot branch</span><span>Trp pair</span><span>Cold branch</span></div>
+            <div class="readout"><span>One hole on each branch</span><output id="split"></output></div>
+            <label
+              >Time after flash <output id="seconds"></output
+              ><input type="range" min="-12" max="0" step="0.05" value="-2" id="time"
+            /></label>
+            <label
+              >Repulsion <output id="ev"></output
+              ><input type="range" min="0.2" max="2" step="0.05" value="1.6" id="rep"
+            /></label>
+            <label
+              >Cold branch distance <output id="angstrom"></output
+              ><input type="range" min="5" max="15" step="0.5" value="10" id="gap"
+            /></label>
+            <div class="switch">
+              <button id="pulse">
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+                  />
+                </svg>
+                Run pulse</button
+              ><button id="weak">Weak repulsion</button><button id="default">Reset</button>
+            </div>
+            <small
+              >Teaching model · 22 states, nearest-neighbor hops, absorbing endpoints and 300 K. Time runs on
+              a logarithmic scale. This calculation illustrates the mechanism with simplified boundary
+              conditions.</small
+            >
+            <details>
+              <summary>How the calculation works</summary>
+              <p>
+                Each of seven sites can hold one hole, except the central tryptophan pair, which can hold two.
+                I use the potentials in Fig. 8 and the Marcus–Jortner parameters in Table 2 of the ACS paper.
+                A single hop has coupling V = 0.01 exp(−0.6 R) eV, with R in Å. The browser solves P(t) = P(0)
+                exp(Qt) using a row generator Q.
+              </p>
+              <p>
+                The percentage sums over states with one hole on each side at the selected time. The two ends
+                trap arriving holes in this illustration. These probabilities describe the teaching model
+                only.
+              </p>
             </details>
-
-            <p class="method-note">The &lt;1 kcal/mol chemical-accuracy benchmark reflects curated covalent drug test sets and depends on target sampling convergence.</p>
-            <ul class="tags" aria-label="Deep Potential internship technologies">
-              <li>Python + Bash</li>
-              <li>GROMACS</li>
-              <li>RDKit</li>
-              <li>Covalent FEP + MBAR</li>
-              <li>Multi-GPU / Slurm</li>
-              <li>Commercial Release</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 RESEARCH COORDINATES -->
-    <section id="coordinates" class="section wrap coordinates-section" aria-labelledby="coordinates-heading">
-      <div class="section-heading" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="section-number">02</span> RESEARCH COORDINATES</p>
-          <h2 id="coordinates-heading">Four axes.<br>One engineering thread.</h2>
-        </div>
-        <p class="section-intro">I pair rigorous physical modeling and ML systems engineering to evaluate autonomous scientific agents and design new proteins, drugs, and materials.</p>
-      </div>
-
-      <div class="coordinate-grid">
-        <article class="coordinate-card" data-reveal>
-          <div class="coordinate-label"><span>01 / SCIENTIFIC AI AGENTS &amp; EVALS</span><span aria-hidden="true">↗</span></div>
-          <figure class="art-frame coordinate-art" data-tilt="card">
-            <img src="assets/art-frontier-agents.webp" width="1280" height="715" loading="lazy" alt="3D scientific visualization of a glass containment sandbox prism filtering branching chartreuse and cyan physics trajectories through twin verification gates into one coherent verified beam.">
-            <figcaption class="art-overlay">
-              <span class="art-chip">DOCKER SANDBOX</span>
-              <span class="art-chip art-chip-accent">VERIFIER + RUBRIC GATES</span>
-            </figcaption>
-          </figure>
-          <h3>Benchmarking agents on real science.</h3>
-          <p>Can frontier LLMs conduct publishable research end-to-end? Across <strong>FrontierPhysics</strong> and <strong>OpenPhysics-Bench</strong>, I design sandboxed research tasks, deterministic verifiers, and Agent-as-a-Judge rubrics that catch reward hacking and isolate true reasoning bottlenecks.</p>
-          <p class="coordinate-detail">Key insight across 4,364 rollouts: frontier agents rarely fail from missing textbook formulas—their dominant gaps are verification rigor (48%) and expert physical intuition (34%).</p>
-          <ul class="tags"><li>Agent Eval Harnesses</li><li>Automated Graders</li><li>AI Safety</li></ul>
-        </article>
-
-        <article class="coordinate-card" data-reveal style="--reveal-delay: 80ms">
-          <div class="coordinate-label"><span>02 / MOLECULAR PHYSICS &amp; KINETICS</span><span aria-hidden="true">e⁻</span></div>
-          <figure class="art-frame coordinate-art" data-tilt="card">
-            <img src="assets/art-hole-bifurcation.webp" width="1280" height="715" loading="lazy" alt="3D illustration of a de novo 4-helix-bundle protein with dual ruthenium flash-quench sensitizers exciting a central tryptophan dimer, splitting a hot chartreuse hole toward a manganese porphyrin and a cold cyan hole toward a tyrosine-histidine pair.">
-            <figcaption class="art-overlay">
-              <span class="art-chip">4-HELIX BUNDLE</span>
-              <span class="art-chip art-chip-accent">P(t) = exp(Kt)P(0)</span>
-            </figcaption>
-          </figure>
-          <h3>How do proteins route charge?</h3>
-          <p>I formulate light-driven electron and hole bifurcation in <em>de novo</em> proteins as a <strong>Continuous-Time Markov Chain</strong> parameterized by DFT, MD, and QM-MM—combining an ultrafast master-equation solver with Bayesian Optimization, XGBoost, and SHAP.</p>
-          <p class="coordinate-detail">Maps a 12D biologically feasible parameter space (130k networks) to discover robust manifolds approaching 100% simulated quantum yield for bio-inspired artificial photosynthesis.</p>
-          <ul class="tags"><li>CTMC Kinetics</li><li>Bayesian Optimization</li><li>XGBoost + SHAP</li></ul>
-        </article>
-
-        <article class="coordinate-card" data-reveal>
-          <div class="coordinate-label"><span>03 / GENERATIVE AI + DRUG DISCOVERY</span><span aria-hidden="true">↻</span></div>
-          <figure class="art-frame coordinate-art" data-tilt="card">
-            <img src="assets/art-egfr-rl.webp" width="1280" height="715" loading="lazy" alt="3D visualization of the bilobed EGFR tyrosine kinase domain with a glowing chartreuse and cyan heterocyclic small-molecule inhibitor docked into the ATP hinge binding pocket.">
-            <figcaption class="art-overlay">
-              <span class="art-chip">EGFR KINASE · 1M17</span>
-              <span class="art-chip art-chip-accent">CHEMBERTA + RL</span>
-            </figcaption>
-          </figure>
-          <h3>Generate novel molecules, then optimize.</h3>
-          <p>I pair chemical language models (PyTorch / HuggingFace <strong>ChemBERTa</strong>) with multi-objective <strong>Reinforcement Learning</strong> to propose <em>de novo</em> EGFR anticancer inhibitors, validated with RDKit filters and 3D AutoDock Vina docking.</p>
-          <p class="coordinate-detail">Also developed Covalent Uni-FEP at Deep Potential for &lt;1 kcal/mol covalent ligand binding affinity evaluation—bridging generative screening with rigorous free-energy physics.</p>
-          <ul class="tags"><li>PyTorch + ChemBERTa</li><li>REINFORCE RL</li><li>RDKit + Vina + FEP</li></ul>
-        </article>
-
-        <article class="coordinate-card" data-reveal style="--reveal-delay: 80ms">
-          <div class="coordinate-label"><span>04 / ATOMISTIC ML &amp; DISTRIBUTED SYSTEMS</span><span aria-hidden="true">∥</span></div>
-          <figure class="art-frame coordinate-art" data-tilt="card">
-            <img src="assets/render-graphene-mace.webp" width="1280" height="715" loading="lazy" alt="Blender Cycles 3D atomic render of a defective graphene sheet featuring both a reconstructed monovacancy and a non-substitutional Si4 cluster adsorbing lithium ions, surrounded by equivariant MACE message-passing shells and force vectors.">
-            <figcaption class="art-overlay">
-              <span class="art-chip">BLENDER 3D · VASP DFT</span>
-              <span class="art-chip art-chip-accent">MACE EQUIVARIANT MLIP</span>
-            </figcaption>
-          </figure>
-          <h3>Equivariant force fields &amp; systems scale.</h3>
-          <p>Whether fine-tuning equivariant <strong>MACE</strong> interatomic potentials on VASP DFT frames for defective graphene battery anodes or compressing <strong>5 PB of Spanner telemetry</strong> at Google Cloud, I engineer reproducible pipelines that hold up under distribution shift and production load.</p>
-          <p class="coordinate-detail">Combines first-principles accuracy checks (force RMSE across defect families, 400 K LAMMPS NVT) with disciplined software engineering: Docker, CI/CD, and multi-GPU execution.</p>
-          <ul class="tags"><li>MACE + VASP + LAMMPS</li><li>Spanner + GCP</li><li>Multi-GPU / Docker</li></ul>
-        </article>
-      </div>
-      <p class="diagram-note">Custom 3D scientific visualizations rendered with Blender (Cycles) and editorial AI illustration, grounded in our published crystallographic, kinetic, and ML benchmarks.</p>
-    </section>
-
-    <!-- 03 SELECTED RESEARCH & PROJECTS -->
-    <section id="work" class="section wrap" aria-labelledby="work-heading">
-      <div class="section-heading" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="section-number">03</span> SELECTED RESEARCH &amp; PROJECTS</p>
-          <h2 id="work-heading">Benchmarks that test.<br>Models that discover.</h2>
-        </div>
-        <p class="section-intro">From frontier scientific AI benchmarks adopted by industry leaderboards to peer-reviewed ML models for proteins, drugs, and battery materials.</p>
-      </div>
-
-      <!-- FEATURED 01: FRONTIERPHYSICS -->
-      <article class="project project-featured" id="frontierphysics" data-reveal>
-        <div class="project-content">
-          <div class="project-meta">
-            <span>01 / SCIENTIFIC AI AGENT BENCHMARK</span>
-            <span class="status-label status-highlight">Index v5.1 · arXiv:2611.06910</span>
           </div>
-          <h3>FrontierPhysics: evaluating agents for end-to-end physics research.</h3>
+          <p>
+            For my thesis, I used Bayesian optimization to find promising combinations of site distances and
+            electrical potentials. We studied <strong>130,000 modeled networks</strong> across 12 parameters,
+            combining 100,000 random samples with 30,000 high-yield designs from the search. Some achieved
+            nearly 100% simulated quantum yield, though stronger repulsion could lower energy efficiency.
+          </p>
+          <p>
+            I trained an XGBoost classifier to recognize high-yield designs and used SHAP to identify which
+            parameters mattered. It reached 96.2% accuracy and a high-yield F1 score of 0.91 on 26,000
+            held-out networks. These design rules could guide future artificial photosynthesis experiments.
+          </p>
 
-          <div class="adoption-callout">
-            <span class="adoption-kicker">INDUSTRY ADOPTION</span>
-            <p>Adopted into the <strong>Artificial Analysis Intelligence Index v5.1</strong> (replacing CritPt v2) as a core benchmark for frontier AI evaluation.</p>
-          </div>
-
-          <p>Existing science benchmarks mostly grade fixed questions or isolated sub-tasks. <strong>FrontierPhysics</strong> (<em>In Preparation for Nature &amp; ICML 2027</em>) evaluates autonomous AI agents end-to-end across <strong>56 physicist-authored research tasks</strong> spanning nine domains—requiring literature review, experimental planning, numerical simulation, and manuscript writing.</p>
-          <p>I authored two long-horizon computational tasks grounded in my own publications (<code>hole-bifurcation-ml-landscape</code> and <code>li-graphene-mlip-transferability</code>) with prompt specifications (<code>task.md</code>), <strong>Docker sandboxes</strong>, and leakage-proof hidden reference oracles.</p>
-          <p>I engineered a two-stage evaluation harness pairing programmatic deterministic verifiers with <strong>Agent-as-a-Judge</strong> weighted rubrics (<strong>96.2%</strong> average alignment on human reference papers with anti-reward-hacking blocker gates) and co-evaluated <strong>4,364 rollouts</strong> across <strong>22 frontier models</strong> and <strong>4 harnesses</strong> (Codex, Claude Code, Antigravity, Grok Build).</p>
-
-          <details class="project-details">
-            <summary>Authored tasks, verifier design &amp; trajectory audit findings</summary>
-            <p>Both authored tasks test end-to-end scientific execution without leaking ground truth: <code>hole-bifurcation-ml-landscape</code> (Chemical Physics) evaluates Markov-chain charge-bifurcation landscape discovery and ML attribution, while <code>li-graphene-mlip-transferability</code> (Condensed Matter / Chemical Physics) tests defect-dependent MACE force-field fine-tuning and transferability analysis.</p>
-            <p>Manual audits of agent trajectories eliminated grader false negatives (7% pre-audit) and revealed that frontier agents’ primary failures stem from circular or weak verification rigor (48%) and limited physical intuition (34%), rather than basic syntax or textbook knowledge errors. Even the top model configuration passed only 27.4% (46 of 168) of its rollouts.</p>
-          </details>
-
-          <ul class="tags" aria-label="FrontierPhysics technologies">
-            <li>Python + Docker</li>
-            <li>BenchFlow</li>
-            <li>Deterministic Verifiers</li>
-            <li>Agent-as-a-Judge</li>
-            <li>AI Safety / Anti-Hacking</li>
-          </ul>
-          <div class="project-links">
-            <a class="text-link" href="https://arxiv.org/abs/2611.06910" target="_blank" rel="noopener noreferrer">Read arXiv paper <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="text-link secondary-link" href="https://arxiv.org/pdf/2611.06910" target="_blank" rel="noopener noreferrer">PDF <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="text-link secondary-link" href="https://github.com/benchflow-ai/benchflow" target="_blank" rel="noopener noreferrer">BenchFlow <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-
-        <figure class="dark-panel frontier-figure" aria-labelledby="fp-heading" data-glow>
-          <p class="eyebrow">BENCHMARK SCALE &amp; DIAGNOSTICS</p>
-          <h4 id="fp-heading">Where frontier research<br>agents break.</h4>
-          <p class="panel-intro">End-to-end evaluation across 56 open-ended physics tasks, graded by deterministic verifiers + weighted expert rubrics.</p>
-
-          <div class="panel-stats" aria-label="FrontierPhysics scale metrics">
-            <div><strong data-count-to="56">56</strong><span>Tasks · 9 domains</span></div>
-            <div><strong data-count-to="4364" data-format="comma">4,364</strong><span>Agent rollouts</span></div>
-            <div><strong>22 / 4</strong><span>Models / harnesses</span></div>
-            <div><strong data-count-to="96.2" data-decimals="1" data-suffix="%">96.2%</strong><span>Human rubric align.</span></div>
-          </div>
-
-          <div class="panel-chart-wrap">
-            <div class="panel-subhead-row">
-              <p class="panel-subhead">DOMINANT FAILURE BOTTLENECKS (HOVER OR CLICK TO INSPECT)</p>
-            </div>
-            <div class="fp-bars" role="list" aria-label="FrontierPhysics agent failure-mode rates">
-              <button class="fp-bar-row is-active" type="button" data-fp-key="verification" style="--bar-pct: 80%; --bar-color: #ddf281;">
-                <span class="fp-bar-meta">
-                  <span class="fp-bar-name">Verification rigor</span>
-                  <span class="fp-bar-val">48%</span>
-                </span>
-                <span class="fp-bar-track"><span class="fp-bar-fill"></span></span>
-              </button>
-              <button class="fp-bar-row" type="button" data-fp-key="intuition" style="--bar-pct: 57%; --bar-color: #a8d9ef;">
-                <span class="fp-bar-meta">
-                  <span class="fp-bar-name">Expert physical intuition</span>
-                  <span class="fp-bar-val">34%</span>
-                </span>
-                <span class="fp-bar-track"><span class="fp-bar-fill"></span></span>
-              </button>
-              <button class="fp-bar-row" type="button" data-fp-key="literature" style="--bar-pct: 45%; --bar-color: #7aa6ad;">
-                <span class="fp-bar-meta">
-                  <span class="fp-bar-name">Literature synthesis</span>
-                  <span class="fp-bar-val">27%</span>
-                </span>
-                <span class="fp-bar-track"><span class="fp-bar-fill"></span></span>
-              </button>
-              <button class="fp-bar-row" type="button" data-fp-key="instruction" style="--bar-pct: 43%; --bar-color: #5e878f;">
-                <span class="fp-bar-meta">
-                  <span class="fp-bar-name">Instruction following</span>
-                  <span class="fp-bar-val">26%</span>
-                </span>
-                <span class="fp-bar-track"><span class="fp-bar-fill"></span></span>
-              </button>
-            </div>
-
-            <div class="fp-inspector" id="fp-inspector" aria-live="polite">
-              <span class="fp-inspector-tag">AUDIT FINDING · 48% OF AUDITED FAILURES</span>
-              <p>Agents frequently write self-referential or circular tests—validating a buggy solver against its own output instead of independent conservation laws, analytical limits, or reference benchmarks.</p>
-            </div>
-          </div>
-
-          <div class="fp-sim-shell" aria-label="Live two-stage agent verification filter">
-            <div class="fp-sim-head">
-              <span>HOW AGENT EVALUATION WORKS · 2-STAGE VERIFICATION</span>
-              <span class="fp-sim-badge">27.4% Top Pass Rate</span>
-            </div>
-            <div class="fp-sim-wrap">
-              <canvas id="fp-sim-canvas" aria-label="Animated verification pipeline showing autonomous physics agent rollouts tested in a Docker sandbox, filtered by deterministic code verifiers and anti-reward-hacking rubric gates"></canvas>
-            </div>
-            <p class="fp-sim-caption">Isolated virtual lab runs each AI agent’s physics code, auto-checks conservation laws &amp; numerical benchmarks, and blocks reward-hacking shortcuts.</p>
-          </div>
-
-          <div class="authored-tasks">
-            <span class="panel-subhead">MY AUTHORED BENCHMARK TASKS</span>
-            <ul>
-              <li><code>hole-bifurcation-ml-landscape</code> <span>Chemical Physics</span></li>
-              <li><code>li-graphene-mlip-transferability</code> <span>Condensed Matter</span></li>
-            </ul>
-          </div>
-
-          <figcaption>Data from <em>FrontierPhysics</em> (arXiv:2611.06910, Fig. 2 &amp; Sec. 3.3). Highest single configuration pass rate: 27.4% (46/168 rollouts). Failure categories are non-exclusive across audited rollouts.</figcaption>
-        </figure>
-      </article>
-
-      <!-- FEATURED 02: PH.D. THESIS (HOLE BIFURCATION) WITH LIVE CTMC SIMULATOR -->
-      <article class="project project-featured project-featured-second" id="hole-bifurcation" data-reveal>
-        <div class="project-content">
-          <div class="project-meta">
-            <span>02 / PH.D. THESIS · PROTEIN DESIGN + INTERPRETABLE ML</span>
-            <span class="status-label">First author · ACS Cent. Sci. ’25 &amp; PCCP ’26</span>
-          </div>
-          <h3>Markov chains &amp; ML for light-driven hole-bifurcating proteins.</h3>
-
-          <p>Biological energy conversion relies on routing charges along competing pathways without wasteful short circuits. I formulated light-driven protein electron-transfer and hole-bifurcation design as a <strong>Continuous-Time Markov Chain (CTMC)</strong> problem, building an <strong>ultrafast master-equation solver</strong> (<code>P(t) = exp(Kt)P(0)</code>) parameterized by <strong>DFT, MD, and QM-MM</strong> simulations.</p>
-          <p>In <em>ACS Central Science</em> (2025) and <em>PCCP</em> (2026), we explored a 12-dimensional biologically feasible parameter space via uniform sampling (<strong>100k</strong>) and <strong>Bayesian Optimization</strong> (<strong>30k</strong> high-yield &gt;0.9 candidates), constructing a <strong>130,000-configuration dataset</strong> mapping yield–energy efficiency Pareto trade-offs.</p>
-          <p>An <strong>XGBoost</strong> classifier achieved <strong>96.2% test accuracy</strong> (on 26,000 held-out networks) and <strong>0.91 high-yield F1</strong>, paired with <strong>SHAP</strong> attribution to uncover nonlinear decision rules and robust parameter manifolds achieving <strong>near-100% simulated chemical quantum yield</strong>—mimicking natural cellular respiration toward bio-inspired artificial photosynthesis and clean photocatalysis.</p>
-
-          <details class="project-details">
-            <summary>What the model establishes &amp; scientific scope</summary>
-            <p>The 130,000-configuration dataset spans physical site distances, reorganization energies, electrostatic repulsion, and redox potentials rather than 130,000 atomistic protein sequences. Atomistic DFT/MD calculations in the <em>ACS Central Science</em> study estimated ~1.6 eV Coulomb repulsion between initially generated holes on neighboring Trp residues inside a 4-helix bundle, with asymmetric edge-to-edge gating (R<sub>H</sub> = 5 Å vs R<sub>L</sub> = 10 Å) driving near-unity bifurcation yield.</p>
-          </details>
-
-          <ul class="tags" aria-label="Hole bifurcation research methods">
-            <li>CTMC Master Equations</li>
-            <li>DFT / MD / QM-MM</li>
-            <li>Bayesian Optimization</li>
-            <li>XGBoost + SHAP</li>
-          </ul>
-          <div class="project-links">
-            <a class="text-link" href="https://doi.org/10.1021/acscentsci.5c00803" target="_blank" rel="noopener noreferrer">ACS Cent. Sci. · 2025 <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="text-link secondary-link" href="https://doi.org/10.1039/D6CP00473C" target="_blank" rel="noopener noreferrer">PCCP · 2026 <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-
-        <figure class="dark-panel bifurcation-figure" aria-labelledby="bif-heading" data-glow>
-          <p class="eyebrow">INTERACTIVE CTMC LAB · ACS CENT. SCI. 2025</p>
-          <h4 id="bif-heading">A light-powered<br>molecular circuit.</h4>
-          <p class="panel-intro">Explore the 7-site 4-helix-bundle redox landscape below. Hover sites, tune Coulomb repulsion or cold-branch distance, and fire a flash-quench pulse.</p>
-
-          <div class="bif-protein-preview">
-            <img src="assets/art-hole-bifurcation.webp" width="1280" height="715" loading="lazy" alt="De novo 4-helix-bundle protein bifurcating photo-oxidized holes into a chartreuse manganese porphyrin hot branch and an ice-cyan tyrosine-histidine cold branch.">
-            <div class="bif-preview-legend">
-              <span class="bif-legend-item"><i class="dot-hot"></i><span>Hot branch → PMn(CF<sub>3</sub>)<sub>4</sub> (1.60 V)</span></span>
-              <span class="bif-legend-item"><i class="dot-cold"></i><span>Cold branch → Tyr<sup>•</sup>–HisH<sup>+</sup> (1.00 V)</span></span>
-            </div>
-          </div>
-
-          <div class="hb-sim-shell">
-            <div class="hb-sim-toolbar">
-              <button type="button" class="hb-fire-btn" id="hb-fire-btn" data-magnetic>
-                <span aria-hidden="true">⚡</span> Fire Light Pulse
-              </button>
-              <div class="hb-yield-readout" aria-live="polite">
-                <span class="hb-metric-good">Yield <strong id="hb-yield-val">97%</strong></span>
-                <span class="hb-metric-loss">Short-circuit <strong id="hb-loss-val">3%</strong></span>
-              </div>
-            </div>
-
-            <div class="hb-presets" role="group" aria-label="Quick physical regime presets">
-              <button type="button" class="hb-preset-btn is-active" data-urep="1.60" data-rl="10.0">Optimal Design (97%)</button>
-              <button type="button" class="hb-preset-btn" data-urep="0.40" data-rl="10.0">Weak Repulsion (Fails)</button>
-              <button type="button" class="hb-preset-btn" data-urep="1.60" data-rl="5.5">Short-Circuit Gate</button>
-            </div>
-
-            <div class="hb-canvas-wrap">
-              <canvas id="hb-sim-canvas" aria-label="Interactive 7-site redox landscape simulator showing hot-hole and cold-hole transfer pathways"></canvas>
-              <div class="hb-tooltip" id="hb-tooltip" hidden></div>
-            </div>
-
-            <div class="hb-controls">
-              <label class="hb-slider-row">
-                <span class="hb-slider-label">
-                  <span>Coulomb Repulsion <em>U</em><sub>rep</sub></span>
-                  <output id="hb-urep-out" for="hb-urep">1.60 eV</output>
-                </span>
-                <input id="hb-urep" type="range" min="0.2" max="2.0" step="0.05" value="1.60">
-              </label>
-              <label class="hb-slider-row">
-                <span class="hb-slider-label">
-                  <span>Cold Gate Distance <em>R</em><sub>L</sub></span>
-                  <output id="hb-rl-out" for="hb-rl">10.0 Å</output>
-                </span>
-                <input id="hb-rl" type="range" min="5.0" max="12.0" step="0.5" value="10.0">
-              </label>
-            </div>
-            <p class="hb-status-note" id="hb-status-note">Optimal regime (<em>R</em><sub>H</sub> = 5 Å ≪ <em>R</em><sub>L</sub> = 10 Å): hot hole escapes first along Mn-porphyrin branch (~10⁻⁵ s), then cold hole hops to Tyr–His (~10⁻² s).</p>
-          </div>
-
-          <figcaption>Interactive non-adiabatic Marcus–Jortner CTMC kinetics using Table 2 &amp; Fig. 8 parameters (<em>ACS Cent. Sci.</em> 2025: λ<sub>out</sub> = 0.9 eV, β = 0.6 Å⁻¹). Electrons move opposite to holes.</figcaption>
-        </figure>
-      </article>
-
-      <!-- 2x2 RESEARCH GRID (CARDS 03-06) -->
-      <div class="project-pair research-cases">
-        <article class="project project-openphysics" id="openphysics-bench" data-reveal>
-          <div class="project-meta">
-            <span>03 / OPEN-PROBLEM AI BENCHMARKING</span>
-            <span class="status-label">Expert Reviewer · Dec 2026</span>
-          </div>
-          <h3>OpenPhysics-Bench: autonomous AI on open physics problems.</h3>
-          <p>How do we measure verifiable scientific progress when the optimal answer is unknown? <strong>OpenPhysics-Bench</strong> (<code>arXiv:2612.18501</code>) evaluates autonomous agents on <strong>50 research tasks</strong> across seven physics subdomains—including <strong>41 open research problems</strong>—paired with programmatic verifiers and literature baselines.</p>
-          <p>Serving as an <strong>Expert Reviewer</strong> (Duke University), I contributed to domain-expert validation, adversarial verifier checking, and trajectory auditing across <strong>1,200 autonomous 6-hour runs</strong> (20 model–harness configurations), where agents advanced beyond established references on <strong>30 of 41 open problems</strong> and yielded <strong>35 new verified scientific results</strong>.</p>
-
-          <div class="mini-dark-widget op-widget" aria-label="OpenPhysics-Bench open-problem discovery rate">
-            <div class="widget-head">
-              <span>OPEN-PROBLEM ADVANCEMENT RATE</span>
-              <strong>30 / 41 (73.2%)</strong>
-            </div>
-            <div class="op-meter-track">
-              <div class="op-meter-fill" style="--meter-pct: 73.2%"></div>
-            </div>
-            <div class="op-metrics-row">
-              <span><strong>35</strong> verified results</span>
-              <span><strong>1,200</strong> 6-hr runs</span>
-              <span><strong>7</strong> subdomains</span>
-            </div>
-          </div>
-
-          <details class="project-details">
-            <summary>Highlighted verified discoveries</summary>
-            <p>Verified agent advances include establishing optimal distances for seven quantum error-correcting code-table entries, rigorously proving the existence of periodic three-body orbits, and constructing a five-equal-charge configuration exceeding Maxwell’s equilibrium conjecture.</p>
-          </details>
-          <ul class="tags" aria-label="OpenPhysics-Bench methods">
-            <li>Programmatic Verifiers</li>
-            <li>Open Research Problems</li>
-            <li>Adversarial Auditing</li>
-            <li>Autonomous Agents</li>
-          </ul>
-          <div class="project-links">
-            <a class="text-link" href="https://arxiv.org/abs/2612.18501" target="_blank" rel="noopener noreferrer">arXiv:2612.18501 <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="text-link secondary-link" href="https://openrsi.foundation/openrsi-physics/" target="_blank" rel="noopener noreferrer">Leaderboard <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="text-link secondary-link" href="https://github.com/OpenRSI-Foundation/openphysics-bench" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <div class="links">
+            <a href="https://doi.org/10.1021/acscentsci.5c00803">ACS Central Science ↗</a
+            ><a href="https://doi.org/10.1039/D6CP00473C">PCCP ↗</a>
           </div>
         </article>
+        <article id="openphysics-bench" class="case">
+          <p class="eyebrow">Expert review</p>
+          <h2>OpenPhysics-Bench</h2>
+          <p class="byline">Expert reviewer · 2026</p>
 
-        <article class="project project-egfr" id="egfr-rl" data-reveal style="--reveal-delay: 80ms">
-          <div class="project-meta">
-            <span>04 / GENERATIVE AI + DRUG DISCOVERY</span>
-            <span class="status-label">Corresponding author · JCAMD ’26</span>
-          </div>
-          <h3>LLM-guided reinforcement learning for EGFR anticancer drug design.</h3>
-          <p>To accelerate <em>de novo</em> anticancer hit discovery, I co-developed an end-to-end generative framework fine-tuning a <strong>PyTorch / HuggingFace ChemBERTa</strong> Transformer via <strong>Masked Language Modeling (MLM)</strong> on <strong>11,394 curated ChEMBL inhibitors</strong> to generate valid <strong>SMILES</strong> targeting <strong>EGFR</strong>.</p>
-          <p>A 4-objective <strong>REINFORCE</strong> RL reward balances <strong>Random Forest QSAR</strong>-predicted potency (pIC<sub>50</sub>), drug-likeness (<strong>QED</strong>), synthetic accessibility (<strong>SA</strong>), and <strong>structural novelty</strong>—lifting mean composite reward from <strong>~0.34 to ~0.50</strong> (+45.7%), achieving <strong>100% RDKit validity</strong>, <strong>&gt;60% structural uniqueness</strong>, and shifting 3D <strong>AutoDock Vina</strong> affinity (PDB: <code>1M17</code>) from <strong>−8.38 to −9.20 kcal/mol</strong>.</p>
+          <p>
+            I reviewed physics problem statements, the best known reference results and the criteria used to
+            score new answers. In an open problem, a verifier needs to recognize a genuinely better result
+            even if it takes an unexpected form.
+          </p>
+          <p>
+            The benchmark covers 50 tasks across seven areas of physics. In 1,200 runs with a six-hour budget
+            per run, agents improved on earlier references in <strong>30 of the 41 open problems</strong>. The
+            team reported 35 new results after verification.
+          </p>
 
-          <!-- MOUSE-SCRUBBABLE 100K-STEP RL REWARD CURVE -->
-          <div class="mini-dark-widget rl-widget" aria-label="Interactive 100,000-step REINFORCE reward trajectory">
-            <div class="widget-head">
-              <span>RL POLICY TRAJECTORY · SCRUB WITH MOUSE</span>
-              <span class="rl-step-badge" id="rl-step-badge">Step 100k</span>
-            </div>
-            <div class="rl-canvas-wrap">
-              <canvas id="egfr-rl-canvas" aria-label="Interactive ChemBERTa REINFORCE training curve from 0 to 100,000 steps"></canvas>
-            </div>
-            <div class="rl-readout-strip">
-              <div><span>Composite R</span><strong id="rl-reward-val">0.50</strong></div>
-              <div><span>vs Prior (0.34)</span><strong id="rl-gain-val">+45.8%</strong></div>
-              <div><span>Docking (1M17)</span><strong id="rl-vina-val">−9.20 kcal/mol</strong></div>
-            </div>
-            <div class="rl-objectives-strip" aria-label="4-objective drug optimization balance">
-              <div class="rl-obj-item"><span>Potency (pIC<sub>50</sub>)</span><i class="rl-obj-track"><b id="rl-obj-pot" style="width:86%"></b></i></div>
-              <div class="rl-obj-item"><span>Drug-likeness (QED)</span><i class="rl-obj-track"><b id="rl-obj-qed" style="width:74%"></b></i></div>
-              <div class="rl-obj-item"><span>Synth. Access (SA)</span><i class="rl-obj-track"><b id="rl-obj-sa" style="width:66%"></b></i></div>
-              <div class="rl-obj-item"><span>Scaffold Novelty</span><i class="rl-obj-track"><b id="rl-obj-nov" style="width:80%"></b></i></div>
-            </div>
-          </div>
-
-          <details class="project-details">
-            <summary>Evaluation scope &amp; scientific limits</summary>
-            <p>Top RL-generated ligands achieved 0.74–0.76 composite reward and 0.75–0.85 novelty (maximum Tanimoto similarity 0.15–0.25 to nearest training ligands), exhibiting genuine scaffold rearrangements with an expected trade-off in synthetic accessibility. All results are computational candidates rather than biochemically or cellularly validated therapeutics.</p>
-          </details>
-          <ul class="tags" aria-label="EGFR project technologies">
-            <li>PyTorch + ChemBERTa</li>
-            <li>REINFORCE RL</li>
-            <li>RDKit + QSAR</li>
-            <li>AutoDock Vina</li>
-          </ul>
-          <div class="project-links">
-            <a class="text-link" href="https://doi.org/10.1007/s10822-025-00753-7" target="_blank" rel="noopener noreferrer">JCAMD paper · 2026 <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="text-link secondary-link" href="https://github.com/xiaohuang-6/RL-LLM-GenAI-EGFR-De-Novo-Small-Drug-Molecule" target="_blank" rel="noopener noreferrer">Code &amp; 3D Ligands <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.18501">Preprint ↗</a
+            ><a href="https://openrsi.foundation/openrsi-physics/">Leaderboard ↗</a
+            ><a href="https://github.com/OpenRSI-Foundation/openphysics-bench">Code ↗</a>
           </div>
         </article>
+        <article id="battery-mlip" class="case">
+          <p class="eyebrow">Battery materials</p>
+          <h2>Lithium on graphene</h2>
+          <p class="byline">Corresponding author · Computational Materials Science, 2027</p>
 
-        <article class="project project-materials" id="battery-mlip" data-reveal>
-          <div class="project-meta">
-            <span>05 / ATOMISTIC ML + BATTERY MATERIALS</span>
-            <span class="status-label status-published">Corresponding author · CMS ’27</span>
+          <p>
+            A model that predicts forces well on a perfect sheet of carbon can struggle near a missing atom.
+            We fine-tuned MACE, a neural network for interatomic interactions, on quantum calculations for
+            lithium on graphene. I worked on the modeling pipeline, simulations and analysis.
+          </p>
+          <div class="lab battery">
+            <h3>Which structures improved most?</h3>
+            <p>
+              Compare the root mean squared error of predicted forces against density functional theory (DFT).
+              Lower is better.
+            </p>
+            <label
+              >Structure
+              <select id="family">
+                <option>All configurations</option>
+                <option>Pristine</option>
+                <option>Monovacancy</option>
+                <option>Divacancy</option>
+                <option>Stone–Wales</option>
+                <option>Si₄ motif</option>
+              </select></label
+            >
+            <figure class="sample">
+              <img
+                src="assets/sheetD.webp"
+                class="case-image"
+                loading="lazy"
+                alt="Lithium in gold above silicon-decorated graphene"
+                width="1120"
+                height="616"
+              />
+              <figcaption></figcaption>
+            </figure>
+            <div id="benchmark" aria-live="polite"></div>
+            <small
+              >Table 5 · Five perturbations per family, 25 in total. Units are meV/Å. Structures rendered from
+              the first 0.03 Å perturbation in each family, using
+              <a
+                href="https://github.com/xiaohuang-6/Li-MACE-Battery-Machine-Learning-Li-DFT/tree/main/submission_data"
+                >Sun and Huang’s supplementary data</a
+              >
+              (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</small
+            >
           </div>
-          <h3>Transferable MACE force fields for defective graphene anodes.</h3>
-          <p>How reliably do machine-learned interatomic potentials (MLIPs) transfer across chemically diverse battery defects? We combined <strong>VASP DFT</strong> (273 relaxation and site/path frames) with grouped-E<sub>0</sub> fine-tuning of equivariant <strong>MACE-MPA-0</strong> across pristine, monovacancy, divacancy, Stone–Wales, and local Si<sub>4</sub>-decorated graphene.</p>
-          <p>On an independent 25-configuration perturbation benchmark, fine-tuning cut pooled force RMSE by <strong>40.6%</strong> (<strong>450.0 → 267.5 meV/Å</strong>), improving all five structural families (23/25 structures), and reduced error by <strong>63%</strong> on finite-temperature <strong>400 K LAMMPS</strong> NVT Si<sub>4</sub> snapshots while diagnosing strained monovacancy C–C contact limits.</p>
+          <p>
+            Fine-tuning reduced pooled force error by <strong>40.6%</strong> and improved 23 of the 25
+            individual configurations. Very short carbon–carbon contacts near a vacancy still produced large
+            errors.
+          </p>
 
-          <!-- INTERACTIVE 5-DEFECT FAMILY BENCHMARK EXPLORER -->
-          <div class="mini-dark-widget defect-widget" aria-label="Interactive MACE force-field benchmark across 5 graphene defect families">
-            <div class="widget-head">
-              <span>DEFECT-RESOLVED FORCE RMSE (CMS ’27)</span>
-              <strong id="defect-delta">−39.5% RMSE</strong>
-            </div>
-            <div class="defect-pills" role="tablist" aria-label="Select graphene defect family">
-              <button type="button" class="defect-pill" role="tab" aria-selected="false" data-defect="pristine">Pristine</button>
-              <button type="button" class="defect-pill" role="tab" aria-selected="false" data-defect="monovacancy">Monovacancy</button>
-              <button type="button" class="defect-pill" role="tab" aria-selected="false" data-defect="divacancy">Divacancy</button>
-              <button type="button" class="defect-pill" role="tab" aria-selected="false" data-defect="stonewales">Stone–Wales</button>
-              <button type="button" class="defect-pill is-active" role="tab" aria-selected="true" data-defect="si4">Si₄–Graphene</button>
-            </div>
-            <div class="defect-stage">
-              <div class="defect-motif-wrap" title="Hover over the 3D atomic lattice to rotate and inspect">
-                <canvas id="defect-motif-canvas" aria-label="Interactive 3D atomic motif preview for the selected graphene defect family"></canvas>
-                <div class="defect-atom-legend" aria-hidden="true">
-                  <span><i class="atom-c"></i>C</span>
-                  <span><i class="atom-si"></i>Defect/Si</span>
-                  <span><i class="atom-li"></i>Li⁺</span>
-                </div>
-              </div>
-              <div class="defect-bars">
-                <div class="defect-bar-row">
-                  <span>MACE-MPA-0</span>
-                  <div class="defect-track"><div class="defect-fill defect-fill-base" id="defect-bar-base" style="width: 82%"></div></div>
-                  <strong id="defect-val-base">427.5 meV/Å</strong>
-                </div>
-                <div class="defect-bar-row">
-                  <span>Fine-tuned</span>
-                  <div class="defect-track"><div class="defect-fill defect-fill-ft" id="defect-bar-ft" style="width: 50%"></div></div>
-                  <strong id="defect-val-ft">258.5 meV/Å</strong>
-                </div>
-              </div>
-            </div>
-            <div class="defect-meta-footer">
-              <span>Best <em>E</em><sub>ads</sub>: <strong id="defect-eads">−2.465 eV/Li</strong></span>
-              <span id="defect-note">400 K LAMMPS MD: 310 → 113 meV/Å (−63%)</span>
-            </div>
-          </div>
-
-          <details class="project-details">
-            <summary>Contribution &amp; transferability findings</summary>
-            <p>Equal-contribution and corresponding author responsible for shared methodology, DFT/MLIP software pipelines, finite-temperature analysis, writing, and supervision. Structure-resolved diagnostics pinpointed exact short C–C contact regimes (1.20–1.22 Å) around monovacancies where targeted active-learning DFT frames are needed next.</p>
-          </details>
-          <ul class="tags" aria-label="Battery materials methods">
-            <li>MACE Equivariant GNN</li>
-            <li>VASP DFT</li>
-            <li>LAMMPS 400 K MD</li>
-            <li>Transfer Learning</li>
-          </ul>
-          <div class="project-links">
-            <a class="text-link" href="https://doi.org/10.1016/j.commatsci.2026.115133" target="_blank" rel="noopener noreferrer">Comput. Mater. Sci. · 2027 <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="text-link secondary-link" href="https://github.com/xiaohuang-6/Li-MACE-Battery-Machine-Learning-Li-DFT" target="_blank" rel="noopener noreferrer">Code &amp; Dataset <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <div class="links">
+            <a href="https://doi.org/10.1016/j.commatsci.2026.115133">Read paper ↗</a
+            ><a href="https://github.com/xiaohuang-6/Li-MACE-Battery-Machine-Learning-Li-DFT"
+              >Code and data ↗</a
+            >
           </div>
         </article>
+        <article id="egfr-rl" class="case">
+          <p class="eyebrow">Drug discovery</p>
+          <h2>Molecular design for EGFR</h2>
+          <p class="byline">Corresponding author · Journal of Computer-Aided Molecular Design, 2026</p>
 
-        <article class="project project-agent" id="agentic-mekinetics" data-reveal style="--reveal-delay: 80ms">
-          <div class="project-meta">
-            <span>06 / SCIENTIFIC SOFTWARE &amp; AGENTS</span>
-            <span class="status-label">Research software</span>
-          </div>
-          <h3>Agentic MEKinetics</h3>
-          <p class="project-subtitle">Reason about a physical model. Run the verified solver.</p>
-          <p>A charge-transfer kinetics workbench powering my protein design research: a high-speed Python master-equation engine drives a CLI, an interactive TypeScript dashboard, and a tool-using scientific AI assistant.</p>
-          <ul class="project-points">
-            <li>Natural-language model edits pass through explicit scientific schema and physical validation before invoking the solver.</li>
-            <li>Shared tool interfaces preserve exact parameters, seeds, and reproducible result bundles across CLI, web UI, and agent runs.</li>
-            <li>Supports sparse numerical solvers, Bayesian parameter search, and parallel grid sweeps across Slurm/HPC workers.</li>
-          </ul>
-
-          <div class="agent-flow-interactive" aria-label="Interactive scientific agent workflow">
-            <div class="agent-flow" role="tablist">
-              <button type="button" class="flow-step is-active" data-flow="ask" role="tab" aria-selected="true">01 · Ask</button>
-              <span aria-hidden="true">→</span>
-              <button type="button" class="flow-step" data-flow="validate" role="tab" aria-selected="false">02 · Validate</button>
-              <span aria-hidden="true">→</span>
-              <button type="button" class="flow-step" data-flow="simulate" role="tab" aria-selected="false">03 · Simulate</button>
+          <p>
+            How do you ask a model to propose molecules that might bind to a cancer target without simply
+            copying known compounds? We fine-tuned ChemBERTa on 11,394 EGFR inhibitors, then used
+            reinforcement learning to score candidates on predicted potency, drug-likeness, ease of synthesis
+            and novelty.
+          </p>
+          <div class="lab drug">
+            <h3>What changed after training?</h3>
+            <div class="switch" role="group" aria-label="Compare training outcomes">
+              <button aria-pressed="true">Composite reward</button
+              ><button aria-pressed="false">Docking score</button>
             </div>
-            <p class="flow-caption" id="flow-caption">Natural-language hypothesis compiles into a typed CTMC JSON graph spec (sites, potentials, edge distances).</p>
+            <div id="comparison" aria-live="polite"></div>
+            <small
+              >Model predictions only. Real binding strength and therapeutic effects require experimental
+              testing.</small
+            >
           </div>
+          <p>
+            I trained the model, designed the reward and evaluated the generated molecules with RDKit and
+            AutoDock Vina. The structure on the homepage shows the EGFR kinase domain with its
+            crystallographic ligand, erlotinib (Stamos et al., PDB 1M17, chain A, residues 672–964). We used
+            the receptor structure for docking after removing the ligand.
+          </p>
 
-          <ul class="tags" aria-label="MEKinetics technology">
-            <li>Python + TypeScript</li>
-            <li>Sparse Solvers</li>
-            <li>Tool-Using AI</li>
-          </ul>
-          <div class="project-links">
-            <a class="text-link" href="mailto:xhsean@outlook.com?subject=MEKinetics%20project%20inquiry">Discuss the project <span aria-hidden="true">↗</span></a>
-            <span class="private-label">Private research repository</span>
+          <div class="links">
+            <a href="https://doi.org/10.1007/s10822-025-00753-7">Read paper ↗</a
+            ><a href="https://github.com/xiaohuang-6/RL-LLM-GenAI-EGFR-De-Novo-Small-Drug-Molecule">Code ↗</a
+            ><a href="https://www.rcsb.org/structure/1M17">PDB 1M17 ↗</a>
+          </div>
+        </article>
+        <article id="agentic-mekinetics" class="case">
+          <p class="eyebrow">Scientific software</p>
+          <h2>Agentic MEKinetics</h2>
+          <p class="byline">Research software · Private repository</p>
+
+          <p>
+            I built a Python master-equation solver with a command line, TypeScript dashboard and an AI
+            assistant. The three interfaces use the same model specification, so I can repeat a run and check
+            exactly which parameters changed.
+          </p>
+          <div class="lab mek">
+            <h3>From a question to a simulation</h3>
+            <div class="switch" role="group" aria-label="Model workflow">
+              <button aria-pressed="true">1 · Ask</button><button aria-pressed="false">2 · Validate</button
+              ><button aria-pressed="false">3 · Compute</button>
+            </div>
+            <p class="reading" aria-live="polite">
+              “What if the first cold-branch site were 2 Å closer?” The assistant proposes a change to one
+              edge of the network.
+            </p>
+            <small>Illustrative workflow. The private solver runs separately.</small>
+          </div>
+          <p>
+            The solver supports sparse matrices, Bayesian optimization and parallel parameter sweeps on Slurm.
+            Each result includes the inputs and random seed used to generate it.
+          </p>
+
+          <div class="links">
+            <a href="mailto:xhsean@outlook.com?subject=MEKinetics%20project%20inquiry"
+              >Discuss MEKinetics ↗</a
+            >
+          </div>
+        </article>
+        <article id="deep-potential-internship" class="case">
+          <p class="eyebrow">Deep Potential</p>
+          <h2>Covalent Uni-FEP</h2>
+          <p class="byline">AI for Science Research Intern · Beijing · Feb–Aug 2022</p>
+
+          <p>
+            I developed a free energy perturbation method to estimate how strongly covalent drug candidates
+            bind to a target. It achieved errors within <strong>1 kcal/mol</strong> on our benchmark sets.
+          </p>
+          <p>
+            I used RDKit to track chemical reactions and wrote Python and Bash tools to prepare protein–ligand
+            systems for GROMACS. I also distributed simulations across GPUs, investigated convergence failures
+            and contributed to the patent documentation. The team shipped this work in Hermite Uni-FEP.
+          </p>
+
+          <div class="links"><a href="assets/Xiao_Huang_CV_Public.pdf">View CV ↗</a></div>
+        </article>
+        <article id="autosolvate" class="case">
+          <p class="eyebrow">Open source</p>
+          <h2>AutoSolvate</h2>
+          <p class="byline">Co-author · The Journal of Chemical Physics, 2022</p>
+
+          <p>
+            Solvent molecules can change a calculated reaction energy. Manually preparing the surrounding
+            liquid for every molecule makes a large study difficult to reproduce.
+          </p>
+          <p>
+            I co-authored AutoSolvate, which builds solvent boxes, prepares charges and force fields, samples
+            configurations with molecular dynamics and extracts clusters for quantum calculations. Researchers
+            can use Python, a command line or a graphical interface.
+          </p>
+
+          <div class="links">
+            <a href="https://doi.org/10.1063/5.0084833">Read paper ↗</a
+            ><a href="https://github.com/Liu-group/AutoSolvate">Code ↗</a>
           </div>
         </article>
       </div>
-
-      <!-- COMPACT 2-COLUMN STRIP: FOUNDATIONAL SOFTWARE & REVIEW -->
-      <div class="secondary-research-strip" data-reveal>
-        <article class="secondary-card">
-          <p class="eyebrow">07 / OPEN-SOURCE QUANTUM CHEMISTRY · J. CHEM. PHYS. ’22</p>
-          <h3>AutoSolvate: automated solution-phase quantum chemistry.</h3>
-          <p>Co-authored an open-source Python toolkit automating solvent-box setup, force-field/charge preparation, MD sampling, and cluster extraction via Python, CLI, and GUI—validated across <strong>166 redox couples</strong> (151 converged) with a <strong>0.09 Å MAE</strong> ML spacing model on 83 held-out MeCN systems.</p>
-          <div class="project-links">
-            <a class="text-link" href="https://doi.org/10.1063/5.0084833" target="_blank" rel="noopener noreferrer">J. Chem. Phys. · 2022 <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            <a class="text-link secondary-link" href="https://github.com/Liu-group/AutoSolvate" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </article>
-
-        <article class="secondary-card">
-          <p class="eyebrow">08 / ELECTRON-TRANSFER REVIEW · J. INORG. BIOCHEM. ’26</p>
-          <h3>From single-step hops to emergent biological phenomena.</h3>
-          <p>Co-authored a comprehensive review bridging multi-electron transfer theory with electron bifurcation, ultra-long-range hopping in bacterial nanowires, oxidative-stress protection, and DNA charge transport. Contributed original-draft writing, scientific visualization, and editing.</p>
-          <div class="project-links">
-            <a class="text-link" href="https://doi.org/10.1016/j.jinorgbio.2025.113191" target="_blank" rel="noopener noreferrer">Read the review · 2026 <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </article>
+    </main>
+    <dialog id="reader" aria-labelledby="case-title">
+      <div class="dialog-bar">
+        <button id="share">
+          <svg
+            class="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+            <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+            <path d="m9 15 6-6" />
+          </svg>
+          <span>Copy link</span></button
+        ><button class="round" aria-label="Close project" autofocus>
+          <svg
+            class="icon"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <!-- 04 ABOUT & EDUCATION -->
-    <section id="about" class="section wrap about-grid" aria-labelledby="about-heading">
-      <div class="about-main" data-reveal>
-        <p class="eyebrow"><span class="section-number">04</span> ABOUT</p>
-        <h2 id="about-heading">A scientist’s rigor.<br>An engineer’s velocity.</h2>
-        <div class="about-copy">
-          <p>I’m a Ph.D. candidate in Chemistry and M.S. student in Electrical &amp; Computer Engineering at <strong>Duke University</strong> (Expected Feb 2027). My work sits at the boundary where physical theory, machine learning, and production software meet.</p>
-          <p>I move fluidly between large-scale engineering systems and open scientific problems—shipping PB-scale Spanner pipelines and unsupervised BSTS observability at <strong>Google Cloud</strong>, evaluating autonomous research agents on <strong>FrontierPhysics</strong> and <strong>OpenPhysics-Bench</strong>, and building physics-grounded ML models for proteins, drugs, and battery materials.</p>
-          <p>Outside research, I have played classical piano for <strong>20+ years</strong> (including a Music minor at Emory and solo recitals at Duke) and spent <strong>5+ years actively trading equities, options, and futures</strong>—a practice that keeps my intuition sharp around probability, risk, and real-time decision systems.</p>
-        </div>
-
-        <div class="about-links">
-          <a class="text-link" href="https://www.linkedin.com/in/xiao-huang-684961196/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="text-link secondary-link" href="https://scholar.google.com/citations?user=Xtf07y4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          <a class="text-link secondary-link" href="https://scholars.duke.edu/person/xiao.huang" target="_blank" rel="noopener noreferrer">Duke profile <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-        </div>
-
-        <aside class="education" aria-labelledby="education-heading">
-          <p class="eyebrow" id="education-heading">EDUCATION</p>
-          <div class="education-entry">
-            <span class="education-mark" aria-hidden="true">D</span>
-            <div>
-              <h3>Duke University</h3>
-              <p><strong>Ph.D.</strong> in Chemistry · <strong>M.S.</strong> in Electrical &amp; Computer Engineering (ECE)</p>
-              <span class="education-detail">Durham, NC · Aug 2022 – Feb 2027 (Expected)</span>
-            </div>
-          </div>
-          <div class="education-entry">
-            <span class="education-mark" aria-hidden="true">E</span>
-            <div>
-              <h3>Emory University</h3>
-              <p><strong>B.S.</strong> in Chemistry · Minor in Music · <strong>GPA: 3.81 / 4.0</strong></p>
-              <span class="education-detail">Atlanta, GA · Aug 2018 – Aug 2021</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <div class="personal-column" data-reveal style="--reveal-delay: 80ms">
-        <div class="music-intro">
-          <p class="eyebrow">BEYOND RESEARCH</p>
-          <h3>Another kind<br>of keyboard.</h3>
-          <p>20+ years at the piano, a music minor at Emory, and four years studying with <strong>Prof. Ieva Jokubaviciute</strong> at Duke—culminating in my <strong>November 2026 Graduation Solo Recital</strong> at Nelson Music Room—plus 5+ years studying derivatives markets.</p>
-        </div>
-
-        <!-- FEATURED: GRADUATION SOLO RECITAL (NOV 30, 2026) -->
-        <figure class="performance performance-featured">
-          <div class="performance-kicker">
-            <span>GRADUATION SOLO RECITAL · NOV 30, 2026</span>
-            <span>NELSON MUSIC ROOM · DUKE</span>
-          </div>
-          <div class="video-frame">
-            <iframe src="https://www.youtube-nocookie.com/embed/RQ1VTlzwr9k" title="Xiao Huang — Graduation Piano Solo Recital (Nov 30, 2026, Duke Nelson Music Room)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <figcaption>
-            <div>
-              <p>Graduation Piano Solo Recital</p>
-              <span>Bach · Beethoven · Chopin · Ginastera · Liszt</span>
-            </div>
-            <a href="https://youtu.be/RQ1VTlzwr9k" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          </figcaption>
-
-          <details class="recital-program">
-            <summary>Concert program &amp; official recital poster</summary>
-            <div class="recital-program-body">
-              <button type="button" class="poster-thumb-btn" id="open-poster-btn" aria-label="View full-size Graduation Recital concert poster">
-                <img src="assets/graduation-recital-poster.webp" width="1100" height="1556" loading="lazy" alt="Duke University Department of Music Graduation Recital poster for Xiao Huang, Monday November 30, 2026 at Nelson Music Room.">
-                <span class="poster-zoom-badge">Enlarge poster ↗</span>
-              </button>
-              <ol class="recital-repertoire">
-                <li><strong>J. S. Bach</strong><span>Italian Concerto in F major, BWV 971 · <em>I. Allegro</em></span></li>
-                <li><strong>L. van Beethoven</strong><span>Sonata No. 17 in D minor, Op. 31 No. 2 “Tempest” · <em>I. Largo – Allegro</em></span></li>
-                <li><strong>F. Chopin</strong><span>Étude in C minor, Op. 10 No. 12 “Revolutionary”</span></li>
-                <li><strong>A. Ginastera</strong><span>Danzas Argentinas, Op. 2 · <em>II. Danza de la moza donosa</em></span></li>
-                <li><strong>F. Liszt</strong><span>Two Concert Études, S. 145 · <em>No. 2 “Gnomenreigen”</em></span></li>
-              </ol>
-            </div>
-          </details>
-        </figure>
-
-        <!-- SPRING 2026 RECITAL -->
-        <figure class="performance">
-          <div class="video-frame">
-            <iframe src="https://www.youtube-nocookie.com/embed/-3S4Jgm92Fo" title="Xiao Huang — Spring 2026 piano recital: Liszt, Gnomenreigen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <figcaption>
-            <div>
-              <p>Liszt · Gnomenreigen</p>
-              <span>Spring 2026 recital</span>
-            </div>
-            <a href="https://www.youtube.com/watch?v=-3S4Jgm92Fo" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 05 SKILLS & TECH STACK -->
-    <section id="skills" class="section wrap skills-section" aria-labelledby="skills-heading">
-      <div class="section-heading compact-heading" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="section-number">05</span> TECHNICAL SKILLS</p>
-          <h2 id="skills-heading">The working toolkit.</h2>
-        </div>
-        <p class="section-intro">From distributed cloud infrastructure and agent evaluation harnesses to quantum chemistry and atomistic ML.</p>
-      </div>
-
-      <div class="skill-grid" data-reveal>
-        <div class="skill-group">
-          <span class="skill-index">/ 01</span>
-          <h3>Languages &amp; Agents</h3>
-          <ul>
-            <li>Python · C++ · Java</li>
-            <li>SQL · TypeScript</li>
-            <li>Bash · R</li>
-            <li>Claude Code · Codex</li>
-            <li>Antigravity</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <span class="skill-index">/ 02</span>
-          <h3>Systems &amp; Infra</h3>
-          <ul>
-            <li>Distributed Systems</li>
-            <li>GCP · Spanner</li>
-            <li>Multi-GPU · Data Pipelines</li>
-            <li>Docker · Git · CI/CD</li>
-            <li>Production Monitoring</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <span class="skill-index">/ 03</span>
-          <h3>ML, Agents &amp; Safety</h3>
-          <ul>
-            <li>PyTorch · HuggingFace</li>
-            <li>LLMs · Reinforcement Learning</li>
-            <li>Bayesian Time Series (BSTS)</li>
-            <li>Agent Eval Harnesses</li>
-            <li>Automated Graders · AI Safety</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <span class="skill-index">/ 04</span>
-          <h3>AI for Science</h3>
-          <ul>
-            <li>RDKit · AutoDock Vina</li>
-            <li>FEP · QSAR · MACE</li>
-            <li>DFT (VASP, Gaussian, ORCA)</li>
-            <li>MD (GROMACS / LAMMPS)</li>
-            <li>XGBoost · SHAP</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="agent-toolkit" data-reveal>
-        <div>
-          <span class="skill-index">/ AGENT-NATIVE WORKFLOW</span>
-          <h3>Building &amp; auditing frontier AI agents</h3>
-          <p>Daily power user and benchmark engineer across modern coding-agent ecosystems—authoring <code>SKILL.md</code> protocols, Dockerized task sandboxes, and anti-reward-hacking eval harnesses.</p>
-        </div>
-        <div>
-          <ul class="agent-tool-list" aria-label="AI coding agent platforms">
-            <li>Claude Code</li>
-            <li>Codex</li>
-            <li>Antigravity</li>
-          </ul>
-          <p class="agent-tool-note">Custom SKILL.md · Deterministic Verifiers · Agent-as-a-Judge · Trajectory Audits</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 SELECTED PUBLICATIONS (ALL 9) -->
-    <section id="publications" class="section wrap publications-section" aria-labelledby="publications-heading">
-      <div class="section-heading compact-heading" data-reveal>
-        <div>
-          <p class="eyebrow"><span class="section-number">06</span> SELECTED PUBLICATIONS (9)</p>
-          <h2 id="publications-heading">Ideas, in the literature.</h2>
-        </div>
-        <a class="text-link" href="https://scholar.google.com/citations?user=Xtf07y4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-      </div>
-
-      <div class="pub-filters" role="group" aria-label="Filter publications by research area" hidden>
-        <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All <span>9</span></button>
-        <button class="filter-pill" type="button" data-filter="agents" aria-pressed="false">AI Agents &amp; Benchmarks <span>2</span></button>
-        <button class="filter-pill" type="button" data-filter="ml" aria-pressed="false">AI for Science &amp; ML <span>4</span></button>
-        <button class="filter-pill" type="button" data-filter="biophysics" aria-pressed="false">Proteins &amp; Chemistry <span>5</span></button>
-        <button class="filter-pill" type="button" data-filter="lead" aria-pressed="false">First / Corresponding <span>4</span></button>
-      </div>
-
-      <div class="pub-list" id="publication-list">
-        <!-- 1. OpenPhysics-Bench -->
-        <article class="publication publication-featured" data-tags="agents">
-          <div class="publication-year">
-            <span>2026</span>
-            <span class="pub-index">01</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue">arXiv Preprint · Dec 2026</p>
-              <span class="pub-badge">Expert Reviewer</span>
-            </div>
-            <h3><a href="https://arxiv.org/abs/2612.18501" target="_blank" rel="noopener noreferrer">OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p class="authors">Yixiong Chen, Yue Ma, Shujia Liang, Bo Liu, …, <strong>Xiao Huang</strong>, et al.</p>
-            <div class="pub-links">
-              <span class="doi">arXiv:2612.18501</span>
-              <a href="https://arxiv.org/pdf/2612.18501" target="_blank" rel="noopener noreferrer">PDF ↗</a>
-              <a href="https://openrsi.foundation/openrsi-physics/" target="_blank" rel="noopener noreferrer">Leaderboard ↗</a>
-              <a href="https://github.com/OpenRSI-Foundation/openphysics-bench" target="_blank" rel="noopener noreferrer">Code ↗</a>
-            </div>
-          </div>
-          <a class="publication-arrow" href="https://arxiv.org/abs/2612.18501" target="_blank" rel="noopener noreferrer" aria-label="Open OpenPhysics-Bench on arXiv">↗</a>
-        </article>
-
-        <!-- 2. FrontierPhysics -->
-        <article class="publication publication-featured publication-milestone" data-tags="agents">
-          <div class="publication-year">
-            <span>2026 <span class="publication-star" role="img" aria-label="Featured publication">★</span></span>
-            <span class="pub-index">02</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue">In Preparation for <em>Nature</em> &amp; <em>ICML 2027</em> · arXiv Preprint</p>
-              <span class="pub-badge pub-badge-accent">Adopted in Artificial Analysis Intelligence Index v5.1</span>
-            </div>
-            <h3><a href="https://arxiv.org/abs/2611.06910" target="_blank" rel="noopener noreferrer">FrontierPhysics: Evaluating Agents for End-to-End Physics Research<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p class="authors">Bingran You, Wenjun Ke, Ria Rosenauer, Bo Liu, …, <strong>Xiao Huang</strong>, et al.</p>
-            <div class="pub-links">
-              <span class="doi">arXiv:2611.06910</span>
-              <a href="https://arxiv.org/pdf/2611.06910" target="_blank" rel="noopener noreferrer">PDF ↗</a>
-              <a href="https://github.com/benchflow-ai/benchflow" target="_blank" rel="noopener noreferrer">BenchFlow ↗</a>
-            </div>
-          </div>
-          <a class="publication-arrow" href="https://arxiv.org/abs/2611.06910" target="_blank" rel="noopener noreferrer" aria-label="Open FrontierPhysics on arXiv">↗</a>
-        </article>
-
-        <!-- 3. Nature Catalysis Under Review -->
-        <article class="publication publication-review" data-tags="biophysics">
-          <div class="publication-year">
-            <span>Review</span>
-            <span class="pub-index">03</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue">Under Review at <em>Nature Catalysis</em></p>
-              <span class="pub-badge">Co-Author</span>
-            </div>
-            <h3>Interplay of stability and dynamics in the optimization of a highly proficient <em>de novo</em> enzyme</h3>
-            <p class="authors">S. Bhattacharya, G. Adornato, Y. Chen, <strong>Xiao Huang</strong>, W. Mouloud, H. Jo, et al.</p>
-            <div class="pub-links">
-              <span class="doi">Manuscript under peer review</span>
-            </div>
-          </div>
-          <span class="publication-arrow publication-arrow-muted" aria-hidden="true">◦</span>
-        </article>
-
-        <!-- 4. PCCP 2026 -->
-        <article class="publication publication-featured" data-tags="ml biophysics lead">
-          <div class="publication-year">
-            <span>2026 <span class="publication-star" role="img" aria-label="Featured publication">★</span></span>
-            <span class="pub-index">04</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue"><em>Physical Chemistry Chemical Physics</em> · 28, 11161–11170</p>
-              <span class="pub-badge">First Author</span>
-            </div>
-            <h3><a href="https://doi.org/10.1039/D6CP00473C" target="_blank" rel="noopener noreferrer">Designing multi-site charge-bifurcation networks in <em>de novo</em> proteins: a kinetic, statistical, and machine-learning approach<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p class="authors"><strong>Xiao Huang</strong>, William F. DeGrado, Michael J. Therien, David N. Beratan</p>
-            <div class="pub-links">
-              <span class="doi">DOI: 10.1039/D6CP00473C · Open Access</span>
-            </div>
-          </div>
-          <a class="publication-arrow" href="https://doi.org/10.1039/D6CP00473C" target="_blank" rel="noopener noreferrer" aria-label="Open PCCP 2026 paper">↗</a>
-        </article>
-
-        <!-- 5. ACS Central Science 2025 -->
-        <article class="publication publication-featured" data-tags="biophysics lead">
-          <div class="publication-year">
-            <span>2025 <span class="publication-star" role="img" aria-label="Featured publication">★</span></span>
-            <span class="pub-index">05</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue"><em>ACS Central Science</em> · 11 (10), 1911–1920</p>
-              <span class="pub-badge">First Author</span>
-            </div>
-            <h3><a href="https://doi.org/10.1021/acscentsci.5c00803" target="_blank" rel="noopener noreferrer">Design of Light Driven Hole Bifurcating Proteins<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p class="authors"><strong>Xiao Huang</strong>, Jonathon L. Yuly, Peng Zhang, William F. DeGrado, Michael J. Therien, David N. Beratan</p>
-            <div class="pub-links">
-              <span class="doi">DOI: 10.1021/acscentsci.5c00803 · Open Access</span>
-            </div>
-          </div>
-          <a class="publication-arrow" href="https://doi.org/10.1021/acscentsci.5c00803" target="_blank" rel="noopener noreferrer" aria-label="Open ACS Central Science 2025 paper">↗</a>
-        </article>
-
-        <!-- 6. JCAMD 2026 -->
-        <article class="publication publication-featured" data-tags="ml lead">
-          <div class="publication-year">
-            <span>2026 <span class="publication-star" role="img" aria-label="Featured publication">★</span></span>
-            <span class="pub-index">06</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue"><em>Journal of Computer-Aided Molecular Design</em> · 40, 50</p>
-              <span class="pub-badge">Corresponding Author</span>
-            </div>
-            <h3><a href="https://doi.org/10.1007/s10822-025-00753-7" target="_blank" rel="noopener noreferrer">A Large Language Model-Guided Reinforcement Learning Framework for EGFR Anticancer Drug Design<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p class="authors">Yuran Chai, <strong>Xiao Huang (Corresponding Author)*</strong></p>
-            <div class="pub-links">
-              <span class="doi">DOI: 10.1007/s10822-025-00753-7</span>
-              <a href="https://github.com/xiaohuang-6/RL-LLM-GenAI-EGFR-De-Novo-Small-Drug-Molecule" target="_blank" rel="noopener noreferrer">Code ↗</a>
-            </div>
-          </div>
-          <a class="publication-arrow" href="https://doi.org/10.1007/s10822-025-00753-7" target="_blank" rel="noopener noreferrer" aria-label="Open JCAMD 2026 paper">↗</a>
-        </article>
-
-        <!-- 7. Computational Materials Science 2027 -->
-        <article class="publication publication-featured" id="battery-publication" data-tags="ml lead">
-          <div class="publication-year">
-            <span>2027 <span class="publication-star" role="img" aria-label="Featured publication">★</span></span>
-            <span class="pub-index">07</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue"><em>Computational Materials Science</em> · 276, 115133</p>
-              <span class="pub-badge">Corresponding Author · Equal Contrib.</span>
-            </div>
-            <h3><a href="https://doi.org/10.1016/j.commatsci.2026.115133" target="_blank" rel="noopener noreferrer">Machine-learning interatomic potentials for battery materials: Defect-dependent lithium adsorption and local transferability on graphene<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p class="authors">Yuhan Sun, <strong>Xiao Huang (Corresponding Author)*</strong></p>
-            <div class="pub-links">
-              <span class="doi">DOI: 10.1016/j.commatsci.2026.115133</span>
-              <a href="https://github.com/xiaohuang-6/Li-MACE-Battery-Machine-Learning-Li-DFT" target="_blank" rel="noopener noreferrer">Code &amp; Dataset ↗</a>
-            </div>
-          </div>
-          <a class="publication-arrow" href="https://doi.org/10.1016/j.commatsci.2026.115133" target="_blank" rel="noopener noreferrer" aria-label="Open Computational Materials Science 2027 paper">↗</a>
-        </article>
-
-        <!-- 8. JIB 2026 -->
-        <article class="publication" data-tags="biophysics">
-          <div class="publication-year">
-            <span>2026</span>
-            <span class="pub-index">08</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue"><em>Journal of Inorganic Biochemistry</em> · 276, 113191</p>
-              <span class="pub-badge">Co-Author</span>
-            </div>
-            <h3><a href="https://doi.org/10.1016/j.jinorgbio.2025.113191" target="_blank" rel="noopener noreferrer">From single step hops to emergent biological phenomena<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p class="authors">Andrew J. Smith, Cadmus D. Chen, Bochu Wang, <strong>Xiao Huang</strong>, Chenfengtao Zheng, Youhyun Nam, David N. Beratan</p>
-            <div class="pub-links">
-              <span class="doi">DOI: 10.1016/j.jinorgbio.2025.113191</span>
-            </div>
-          </div>
-          <a class="publication-arrow" href="https://doi.org/10.1016/j.jinorgbio.2025.113191" target="_blank" rel="noopener noreferrer" aria-label="Open JIB 2026 review">↗</a>
-        </article>
-
-        <!-- 9. JCP 2022 -->
-        <article class="publication" data-tags="ml biophysics">
-          <div class="publication-year">
-            <span>2022</span>
-            <span class="pub-index">09</span>
-          </div>
-          <div>
-            <div class="pub-meta-line">
-              <p class="publication-venue"><em>The Journal of Chemical Physics</em> · 156, 124801</p>
-              <span class="pub-badge">Co-Author</span>
-            </div>
-            <h3><a href="https://doi.org/10.1063/5.0084833" target="_blank" rel="noopener noreferrer">AutoSolvate: A Toolkit for Automating Quantum Chemistry Design and Discovery of Solvated Molecules<span class="sr-only"> (opens in a new tab)</span></a></h3>
-            <p class="authors">Eugen Hruska, Ariel Gale, <strong>Xiao Huang</strong>, Fang Liu</p>
-            <div class="pub-links">
-              <span class="doi">DOI: 10.1063/5.0084833</span>
-              <a href="https://github.com/Liu-group/AutoSolvate" target="_blank" rel="noopener noreferrer">Code ↗</a>
-            </div>
-          </div>
-          <a class="publication-arrow" href="https://doi.org/10.1063/5.0084833" target="_blank" rel="noopener noreferrer" aria-label="Open AutoSolvate 2022 paper">↗</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- 07 CONTACT -->
-    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
-      <div class="wrap">
-        <p class="eyebrow"><span class="section-number">07</span> LET’S CONNECT</p>
-        <div class="contact-grid">
-          <div data-reveal>
-            <h2 id="contact-heading">What can we<br><em>build next?</em></h2>
-            <p>Graduating Feb 2027 (Duke Ph.D. Chemistry + M.S. ECE). Open to <strong>Software Engineer (AI/ML)</strong>, <strong>Research Scientist</strong>, and <strong>Research Engineer</strong> roles in ML systems, autonomous scientific agents, AI for Science, and AI safety.</p>
-          </div>
-          <div class="contact-details" data-reveal style="--reveal-delay: 80ms">
-            <p class="eyebrow">START A CONVERSATION</p>
-            <a class="email-link" href="mailto:xhsean@outlook.com">xhsean@outlook.com <span aria-hidden="true">↗</span></a>
-            <div class="alternate-emails">
-              <a href="mailto:sean.huangxiao@gmail.com">sean.huangxiao@gmail.com <span aria-hidden="true">↗</span></a>
-              <a href="mailto:xiao.huang@alumni.emory.edu">xiao.huang@alumni.emory.edu <span aria-hidden="true">↗</span></a>
-            </div>
-            <button class="copy-email" type="button" data-email="xhsean@outlook.com" hidden>Copy primary email <span aria-hidden="true">⧉</span></button>
-            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
-            <div class="social-links">
-              <a href="https://github.com/xiaohuang-6" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-              <a href="https://www.linkedin.com/in/xiao-huang-684961196/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-              <a href="https://scholar.google.com/citations?user=Xtf07y4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-            <a class="text-link cv-contact" href="assets/Xiao_Huang_CV_Public.pdf" download>Download my CV <span aria-hidden="true">↓</span><span class="sr-only"> (public PDF)</span></a>
-          </div>
-        </div>
-        <footer class="site-footer">
-          <p>© 2026 Xiao Huang</p>
-          <p>Science. Systems. Autonomy.</p>
-          <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-        </footer>
-      </div>
-    </section>
-  </main>
-
-  <dialog id="poster-lightbox" class="poster-lightbox" aria-label="Graduation Recital concert poster">
-    <div class="poster-lightbox-inner">
-      <button type="button" class="poster-close-btn" id="close-poster-btn" aria-label="Close poster view">Close ×</button>
-      <img src="assets/graduation-recital-poster.webp" width="1100" height="1556" alt="Full-size Duke University Department of Music Graduation Recital poster for Xiao Huang, November 30, 2026.">
-    </div>
-  </dialog>
-</body>
+      <div id="article"></div>
+    </dialog>
+  </body>
 </html>
