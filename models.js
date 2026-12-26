@@ -5,55 +5,25 @@ const tau = 2 * Math.PI;
 const V = (...xyz) => new T.Vector3(...xyz);
 const vec = (p) => (p.isVector3 ? p : V(...p));
 const color = {
-  teal: 0x43e2cb,
-  blue: 0x5e9dff,
-  ice: 0x97efff,
-  gold: 0xffab42,
-  white: 0xeafaff,
-  violet: 0xb898ff,
+  teal: 0x117565,
+  blue: 0x437aa2,
+  ice: 0x2979a0,
+  gold: 0xc56a1a,
+  white: 0xe6eced,
+  violet: 0x765485,
 };
-const sphere = new T.SphereGeometry(1, 16, 12),
-  cylinder = new T.CylinderGeometry(1, 1, 1, 9);
-const surface = new T.MeshPhongMaterial({ color: 0xffffff, shininess: 58, specular: 0x779bca });
-const glowCanvas = document.createElement("canvas");
-glowCanvas.width = glowCanvas.height = 96;
-const gc = glowCanvas.getContext("2d"),
-  gradient = gc.createRadialGradient(48, 48, 0, 48, 48, 48);
-for (const [s, a] of [
-  [0, 0.96],
-  [0.22, 0.55],
-  [0.55, 0.12],
-  [1, 0],
-])
-  gradient.addColorStop(s, "rgba(255,255,255," + a + ")");
-gc.fillStyle = gradient;
-gc.fillRect(0, 0, 96, 96);
-const halo = new T.CanvasTexture(glowCanvas);
-function glow(root, p, r, c, alpha = 0.55) {
-  const disc = new T.Sprite(
-    new T.SpriteMaterial({
-      map: halo,
-      color: c,
-      transparent: true,
-      opacity: alpha,
-      blending: T.AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
-  disc.scale.set(r, r, 1);
-  disc.position.copy(vec(p));
-  root.add(disc);
-  return disc;
-}
+const sphere = new T.SphereGeometry(1, 18, 12),
+  cylinder = new T.CylinderGeometry(1, 1, 1, 10);
+const surface = new T.MeshPhongMaterial({ color: 0xffffff, shininess: 30, specular: 0x484a4b });
 function orb(root, p, r, c, brightness = 0.15) {
   const ball = new T.Mesh(
     sphere,
     new T.MeshPhongMaterial({
       color: c,
       emissive: c,
-      emissiveIntensity: brightness,
-      shininess: 68,
-      specular: 0xffffff,
+      emissiveIntensity: brightness * 0.27,
+      shininess: 28,
+      specular: 0x575b60,
     }),
   );
   ball.scale.setScalar(r);
@@ -129,11 +99,11 @@ function frame(width) {
   camera.position.z = 50;
   scene.add(root);
   root.add(body);
-  scene.add(new T.HemisphereLight(0xe7f6ff, 0x4c649b, 1.13));
+  scene.add(new T.HemisphereLight(0xfffefa, 0x647788, 1.48));
   for (const [x, y, z, c, i] of [
     [-4, 7, 6, 0xffffff, 2],
-    [5, 1, 2, 0x93bafa, 1.1],
-    [-1, -2, -4, 0x68bcff, 2.15],
+    [5, 1, 2, 0xddebf1, 0.77],
+    [-1, -2, -4, 0xced9dc, 1.05],
   ]) {
     const l = new T.DirectionalLight(c, i);
     l.position.set(x, y, z);
@@ -155,9 +125,9 @@ function peakModel() {
     const x = pos.getX(i),
       z = -pos.getY(i);
     pos.setXYZ(i, ...at(x, z).toArray());
-    const c = new T.Color(0x191740)
-      .lerp(new T.Color(0x4933ae), Math.min(1, f(x, z) * 1.45))
-      .lerp(new T.Color(0x1e68c7), Math.max(0, (f(x, z) - 0.6) * 2.5));
+    const c = new T.Color(0xdbe5eb)
+      .lerp(new T.Color(0x8fb6c6), Math.min(1, f(x, z) * 1.45))
+      .lerp(new T.Color(0x43809b), Math.max(0, (f(x, z) - 0.6) * 2.5));
     colors.push(...c.toArray());
   }
   geo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
@@ -180,13 +150,13 @@ function peakModel() {
     if (Math.floor(j / 93) % 2 === 0 && j % 93 < 92) grid.push([point, end(j + 1)]);
     if ((j % 93) % 2 === 0 && j < 93 * 54) grid.push([point, end(j + 93)]);
   }
-  segments(g, grid, 0x9393ff, 0.52);
+  segments(g, grid, 0x315f76, 0.33);
   const left = at(-2.2, 0.55, 0.19),
     right = at(2.15, -0.65, 0.19);
   orb(g, left, 0.19, color.gold, 0.48);
-  glow(g, left, 1.35, color.gold);
+
   orb(g, right, 0.2, color.teal, 0.38);
-  glow(g, right, 1.5, color.teal);
+
   const cross = new T.Group();
   g.add(cross);
   const self = new T.Group();
@@ -208,8 +178,8 @@ function peakModel() {
     const tint = parent === self ? color.gold : color.teal;
     path(parent, pts, 0.034, tint);
     const probe = orb(parent, pts[0], 0.105, color.white, 0.51);
-    const light = glow(parent, pts[0], 0.82, tint);
-    routes.push({ pts, probe, light });
+
+    routes.push({ pts, probe });
     const ring = new T.Mesh(
       new T.TorusGeometry(0.36, 0.017, 8, 48),
       new T.MeshBasicMaterial({ color: tint }),
@@ -224,11 +194,10 @@ function peakModel() {
   };
   view.select(0);
   view.tick = (t) => {
-    g.rotation.set(0.44 + 0.045 * Math.sin(0.7 * t), -0.19 + 0.17 * Math.sin(0.5 * t), 0.018);
-    for (const { pts, probe, light } of routes) {
-      const q = Math.min(109.99, ((t % 5) / 4) * 110);
+    g.rotation.set(0.42, -0.14, 0);
+    for (const { pts, probe } of routes) {
+      const q = Math.min(109.99, (t / 4.5) * 110);
       probe.position.copy(pts[Math.floor(q)]).lerp(pts[Math.floor(q) + 1], q % 1);
-      light.position.copy(probe.position);
     }
   };
   return view;
@@ -239,18 +208,20 @@ function orbitModel() {
   const orbit = threeBody(),
     count = orbit.length - 1;
   const at = (index, body) => {
-    const [x, y] = orbit[(index + count) % count][body];
+    const [x, y] = orbit[index === count ? count : (index + count) % count][body];
     return V(x * 4.5, y * 4.5, 0);
   };
   const pts = Array.from({ length: 240 }, (_, i) => at(i * 20, 0));
-  path(g, pts, 0.012, 0x82c5ff, 0.6, true);
+  path(g, pts, 0.017, 0x617989, 0.78, true);
   const bodies = [color.ice, color.gold, color.violet].map((col, j) => {
     const p = at(0, j);
     const ball = orb(g, p, 0.295, col, 0.22);
-    const haze = glow(g, p, 1.9, col, 0.6);
+    const mark = new T.Mesh(new T.TorusGeometry(0.37, 0.022, 7, 32), new T.MeshBasicMaterial({ color: col }));
+    mark.position.copy(p);
+    g.add(mark);
     const tail = Array.from({ length: 75 }, (_, i) => [p, 0.088 * (1 - i / 76), col]);
     const trail = batch(g, tail).children[0];
-    return { ball, haze, trail };
+    return { ball, trail };
   });
   const lines = [];
   for (let i = -10; i <= 10; i++) {
@@ -265,14 +236,16 @@ function orbitModel() {
       ],
     );
   }
-  segments(g, lines, 0x83cafe, 0.095);
+  segments(g, lines, 0x8c9eaa, 0.17);
   view.tick = (t) => {
-    g.rotation.set(0.23 + 0.25 * Math.sin(0.43 * t), 0.31 * Math.sin(t * 0.24), 0.21);
-    const idx = Math.floor((t / 10) * count) % count;
-    bodies.forEach(({ ball, haze, trail }, j) => {
+    g.rotation.set(0.12, 0.13, 0.16);
+    // Hold the two comparison frames so the labels stay aligned with the orbit.
+    const fraction = t < 1 ? 0 : t < 5 ? (t - 1) / 8 : t < 7.5 ? 0.5 : Math.min(1, 0.5 + (t - 7.5) / 8);
+    const idx = Math.round(fraction * count);
+    bodies.forEach(({ ball, trail }, j) => {
       const p = at(idx, j);
       ball.position.copy(p);
-      haze.position.copy(p);
+
       const m = new T.Matrix4();
       for (let k = 0; k < 75; k++) {
         const r = 0.094 * (1 - k / 76);
@@ -285,7 +258,7 @@ function orbitModel() {
   return view;
 }
 async function sheetModel() {
-  const view = frame(19.2),
+  const view = frame(19.8),
     g = view.body;
   const frames = await (await fetch("assets/sheets.json")).json();
   const groups = {};
@@ -298,17 +271,21 @@ async function sheetModel() {
         if (o === "Li" || e === "Li" || x <= ox) continue;
         const other = V(ox, oy - 1.28, oz);
         if (p.distanceTo(other) < (e === "Si" || o === "Si" ? 2.5 : 1.79))
-          bonds.push([p, other, 0.066, 0x90b8dd]);
+          bonds.push([p, other, 0.066, 0x7d8d97]);
       }
-      atoms.push([p, { Li: 0.56, C: 0.31, Si: 0.455 }[e], { Li: color.gold, C: 0x375e96, Si: color.ice }[e]]);
+      atoms.push([
+        p,
+        { Li: 0.56, C: 0.31, Si: 0.455 }[e],
+        { Li: color.gold, C: 0x374e5c, Si: color.teal }[e],
+      ]);
     }
     groups[id] = batch(g, atoms, bonds);
   }
   view.select = (code) => {
     for (const key of Object.keys(groups)) groups[key].visible = key === code;
   };
-  view.select("D");
-  view.tick = (t) => g.rotation.set(0.4 + 0.1 * Math.sin(t * 0.55), t * 0.14, 0.09);
+  view.select("A");
+  view.tick = (t) => g.rotation.set(0.58 + 0.06 * Math.sin(t * 0.35), -0.18 + t * 0.025, 0.04);
   return view;
 }
 async function pocketModel() {
@@ -323,25 +300,32 @@ async function pocketModel() {
   nodes.forEach(({ el, p, ligand }, i) => {
     const col = ligand
       ? color.gold
-      : { C: 0x72b5ca, O: 0xf17c80, N: 0x688dff, S: 0xcab489 }[el] || color.white;
+      : { C: 0x778d9c, O: 0xb14337, N: 0x3268a5, S: 0xb9994f }[el] || color.white;
     (ligand ? atoms : protein).push([p, ligand ? 0.39 : 0.22, col]);
     for (let j = 0; j < i; j++) {
       const other = nodes[j];
       if (ligand !== other.ligand) continue;
       const d = p.distanceTo(other.p);
       if (d < (el === "S" || other.el === "S" ? 1.95 : 1.78))
-        (ligand ? bonds : links).push([p, other.p, ligand ? 0.18 : 0.065, ligand ? color.gold : 0x6195aa]);
+        (ligand ? bonds : links).push([p, other.p, ligand ? 0.18 : 0.065, ligand ? color.gold : 0x899ca6]);
     }
   });
-  batch(g, atoms, bonds);
+  const ligandGroup = batch(g, atoms, bonds);
   const pocket = batch(g, protein, links);
-  view.select = (show) => (pocket.visible = show);
-  view.tick = (t) =>
-    g.rotation.set(
-      0.61 + 0.31 * Math.sin(0.34 * t),
-      0.16 + 0.38 * Math.cos(0.32 * t),
-      -0.024 + 0.1 * Math.sin(t * 0.4),
-    );
+  view.select = (i) => {
+    ligandGroup.visible = i !== 2;
+    pocket.visible = i !== 0;
+  };
+  view.select(0);
+  view.tick = (t) => {
+    // Pull back before showing the protein atoms. The pocket extends well
+    // beyond the ligand along all three axes.
+    const d = Math.min(1, Math.max(0, (t - 3.55) / 1.35));
+    const u = d * d * (3 - 2 * d);
+    g.scale.setScalar(1 - 0.39 * u);
+    g.position.set(-1.42 * u, 0.32 * u, 0);
+    g.rotation.set(0.6 + 0.15 * Math.sin(0.27 * t), 0.16 + 0.23 * Math.cos(0.27 * t), -0.024);
+  };
   return view;
 }
 function kineticsModel() {
@@ -367,20 +351,21 @@ function kineticsModel() {
     atoms.push([p, i === 0 ? 0.28 : 0.19, i === 0 ? color.gold : a < 3 && b > 3 ? color.teal : color.blue]);
     for (let j = 0; j < i; j++)
       if (Math.abs(a - nodes[j][0]) + Math.abs(b - nodes[j][1]) === 1)
-        links.push([p, points[j], 0.037, 0x5088d5]);
+        links.push([p, points[j], 0.037, 0x8b9da7]);
   });
   batch(g, atoms, links);
   const route = seq.map((pair) => points[nodes.findIndex(([a, b]) => a === pair[0] && b === pair[1])]);
-  const pathLinks = route.slice(1).map((p, j) => [p, route[j], 0.056, 0xffc254]);
+  const pathLinks = route.slice(1).map((p, j) => [p, route[j], 0.056, 0xd58440]);
   batch(g, [], pathLinks);
-  const tracer = orb(g, route[0], 0.235, color.gold, 0.62);
-  const halo = glow(g, route[0], 1.5, color.gold);
+  const tracer = orb(g, route[0], 0.32, 0xbd4606, 0.5);
+
   view.tick = (t) => {
-    g.rotation.set(-0.31 + 0.1 * Math.sin(t * 0.5), 0.6 * Math.sin(0.32 * t), -0.07);
-    const s = Math.min(5.999, t % 7),
+    g.rotation.set(-0.2, 0.16 * Math.sin(0.22 * t), 0);
+    const s = Math.min(5.999, Math.max(0, (t - 4.55) * 0.62)),
       j = Math.floor(s);
-    tracer.position.copy(route[j]).lerp(route[j + 1], Math.min(1, (s - j) * 1.6));
-    halo.position.copy(tracer.position);
+    const fraction = Math.min(1, (s - j) * 1.6);
+    tracer.position.copy(route[j]).lerp(route[j + 1], fraction);
+    return seq[j + Math.round(fraction)];
   };
   return view;
 }
@@ -398,10 +383,10 @@ function cycleModel() {
       const colorA = x < 0 ? color.ice : color.gold;
       for (const [i, P] of points.entries()) {
         atoms.push([P, 0.195, colorA]);
-        bonds.push([P, points[(i + 1) % 6], 0.084, 0xd1e9ff]);
+        bonds.push([P, points[(i + 1) % 6], 0.084, 0x8399a6]);
       }
       const substitute = V(x + 1.32, y + 0.14, 0.39);
-      atoms.push([substitute, x < 0 ? 0.23 : 0.32, x < 0 ? 0xee5a49 : 0x7deeaa]);
+      atoms.push([substitute, x < 0 ? 0.23 : 0.32, x < 0 ? 0xee5a49 : 0x198471]);
       bonds.push([points[0], substitute, 0.08, color.white]);
       if (y > 0) {
         // An abstract binding pocket, not a specific protein structure.
@@ -412,7 +397,7 @@ function cycleModel() {
             atoms.push([
               V(x + r * Math.cos(angle), y + 0.71 * r * Math.sin(angle), -1 + row * 0.42),
               0.36,
-              [0x3069ad, 0x477cca, 0x4885ca, 0x83b2e4][row],
+              [0x63879d, 0x7190a4, 0x92a8b4, 0xb5c6d0][row],
             ]);
           }
         bonds.push([points[3], V(x - 1.48, y, 0), 0.09, 0xffd69c]);
@@ -438,9 +423,9 @@ function cycleModel() {
         [b, [0.84, y - 0.18, 0]],
         [b, [0.84, y + 0.18, 0]],
       ],
-      0x85e7ff,
+      0x405f74,
     );
-    guides.push(orb(g, a, 0.098, color.gold, 0.46));
+    guides.push(orb(g, a, 0.15, color.gold, 0.34));
   }
   for (const x of [-3.08, 3.08])
     segments(
@@ -451,13 +436,16 @@ function cycleModel() {
           [x, 0.73, 0],
         ],
       ],
-      0xffffff,
-      0.48,
+      0x6b8291,
+      0.7,
     );
   view.tick = (t) => {
-    g.rotation.set(0.2 * Math.sin(0.72 * t), 0.36 * Math.cos(0.55 * t), 0.035 * Math.sin(t * 0.35));
-    guides.forEach((m) => {
-      m.position.x = -1.25 + 2.36 * ((t * 0.38) % 1);
+    g.rotation.set(0.08, 0.16 * Math.cos(0.31 * t), 0);
+    // First trace A to B in the bound state, then repeat in solution.
+    guides.forEach((marker, i) => {
+      const start = i === 1 ? 0 : 5;
+      marker.visible = t >= start;
+      marker.position.x = -1.25 + 2.36 * Math.min(1, Math.max(0, (t - start) / 4.4));
     });
   };
   return view;
@@ -469,19 +457,19 @@ function solventModel() {
     bonds = [];
   const p = V(0, 0, 0);
   for (const [x, y, z, r, c] of [
-    [0, 1.18, 0, 0.35, 0xff655f],
+    [0, 1.18, 0, 0.35, 0xad433a],
     [-1.15, -0.65, 0.32, 0.33, color.white],
     [1.15, -0.65, -0.32, 0.33, color.white],
   ]) {
     const pt = V(x, y, z);
     atoms.push([pt, r, c]);
-    bonds.push([p, pt, 0.115, 0xe3f8ff]);
+    bonds.push([p, pt, 0.115, 0x95a5b0]);
   }
   atoms.push([p, 0.41, color.gold]);
   batch(g, atoms, bonds);
   const box = new T.LineSegments(
     new T.EdgesGeometry(new T.BoxGeometry(5.85, 5.85, 5.85)),
-    new T.LineBasicMaterial({ color: 0x7dd7fb, transparent: true, opacity: 0.62 }),
+    new T.LineBasicMaterial({ color: 0x668297, transparent: true, opacity: 0.62 }),
   );
   g.add(box);
   let seed = 732;
@@ -502,7 +490,7 @@ function solventModel() {
       continue;
     waters.push(center);
     const group = center.length() < 2.66 ? 0 : 1;
-    groups[group].push([center, 0.157, group ? 0x488ebf : color.teal]);
+    groups[group].push([center, 0.157, group ? 0x8195aa : color.teal]);
     const rotation = new T.Quaternion().setFromAxisAngle(
       V(random(), random(), random()).normalize(),
       random() * tau,
@@ -512,25 +500,27 @@ function solventModel() {
       const h = V(0.286 * Math.sin(a), 0.286 * Math.cos(a), 0)
         .applyQuaternion(rotation)
         .add(center);
-      groups[group].push([h, 0.085, 0xe1f5ff]);
-      ls[group].push([center, h, 0.036, 0xaedaff]);
+      groups[group].push([h, 0.085, 0xb3c8d0]);
+      ls[group].push([center, h, 0.036, 0x8298a8]);
     }
   }
   batch(g, groups[0], ls[0]);
   const outer = batch(g, groups[1], ls[1]);
   const shell = new T.Mesh(
     new T.SphereGeometry(2.66, 32, 24),
-    new T.MeshBasicMaterial({ transparent: true, opacity: 0.105, color: 0x63fbea, depthWrite: false }),
+    new T.MeshBasicMaterial({ transparent: true, opacity: 0.105, color: 0x228375, depthWrite: false }),
   );
   g.add(shell);
-  view.select = (inner) => {
-    outer.visible = !inner;
-    box.visible = !inner;
-    shell.visible = inner;
+  view.select = (i) => {
+    outer.visible = i !== 2;
+    box.visible = i !== 2;
+    shell.visible = i === 1;
   };
+  view.select(0);
   view.tick = (t) => {
-    g.rotation.set(0.34 + 0.12 * Math.sin(t * 0.62), 0.65 + t * 0.22, 0.1);
-    g.scale.setScalar(shell.visible ? 1.16 : 0.83);
+    g.rotation.set(0.28, 0.5 + t * 0.052, 0.09);
+    const zoom = Math.min(1, Math.max(0, (t - 10) / 2));
+    g.scale.setScalar(0.79 + 0.31 * zoom);
   };
   return view;
 }
@@ -567,9 +557,12 @@ export async function createScene(id, canvas) {
   return {
     draw(t) {
       resize();
-      view.tick(t);
+      const phase = view.tick(t);
       view.root.rotation.set(pitch, yaw, 0);
+      const turn = Math.abs(Math.sin(pitch));
+      view.root.scale.setScalar(1 - turn * (id === "egfr-rl" || id === "battery-mlip" ? 0.29 : 0.17));
       renderer.render(view.scene, view.camera);
+      if (id === "agentic-mekinetics") return phase;
     },
     conserve() {
       maxRatio = 1.05;

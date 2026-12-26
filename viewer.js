@@ -66,9 +66,9 @@ void main(){
   n=orient(normalize(normal));
   depth=pos.z;
   float d=clamp(.52+point.y*.58-point.x*.3,0.,1.);
-  vec3 base=mix(vec3(.21,.17,.82),vec3(.08,.56,1.),smoothstep(.0,.62,d));
-  base=mix(base,vec3(.56,1.,.96),smoothstep(.53,1.,d));
-  pigment=mix(base,vec3(1.,.59,.065),gold);
+  vec3 base=mix(vec3(.095,.242,.376),vec3(.18,.46,.59),smoothstep(0.,.65,d));
+  base=mix(base,vec3(.49,.715,.78),smoothstep(.54,1.,d));
+  pigment=mix(base,vec3(.89,.475,.074),gold);
 }`;
 const fragment = `
 precision highp float;
@@ -83,15 +83,14 @@ void main(){
   vec3 eye=vec3(0.,0.,1.);
   vec3 key=normalize(vec3(-.6,.82,.66));
   vec3 fill=normalize(vec3(.85,.16,.56));
-  float lambert=.45+.60*max(dot(N,key),0.)+.26*max(dot(N,fill),0.);
-  float spec=.72*pow(max(dot(N,normalize(key+eye)),0.),48.)
-            +.44*pow(max(dot(N,normalize(fill+eye)),0.),60.);
+  float lambert=.56+.51*max(dot(N,key),0.)+.22*max(dot(N,fill),0.);
+  float spec=.23*pow(max(dot(N,normalize(key+eye)),0.),26.)
+            +.12*pow(max(dot(N,normalize(fill+eye)),0.),32.);
   float rim=pow(1.-max(N.z,0.),3.);
-  vec3 edge=mix(vec3(.20,.6,1.),vec3(1.,.59,.12),ligand);
+  vec3 edge=mix(vec3(.40,.54,.63),vec3(.65,.32,.08),ligand);
   float back=pow(max(dot(N,normalize(vec3(-.76,-.69,.14))),0.),4.);
-  vec3 rgb=pigment*lambert + vec3(.31,.37,.68)*back + spec + edge*rim*.87;
-  rgb*=mix(ao*clamp(1.03+.19*depth,.77,1.22),1.27,ligand);
-  rgb+=ligand*vec3(.19,.039,.012);
+  vec3 rgb=pigment*lambert + vec3(.085,.10,.12)*back + spec + edge*rim*.24;
+  rgb*=mix(ao*clamp(.99+.18*depth,.77,1.16),1.02,ligand);
   gl_FragColor=vec4(rgb,1.);
 }`;
 
@@ -106,7 +105,7 @@ export async function createViewer(canvas) {
   const { vertices, indices } = geometry(await response.arrayBuffer());
   const values = ambient?.ok ? new Uint8Array(await ambient.arrayBuffer()) : new Uint8Array();
   if (!gl) {
-    const { softwareViewer } = await import("./software-viewer.js");
+    const { softwareViewer } = await import("./software-viewer.js?v=research-1");
     return softwareViewer(canvas, vertices, indices, values);
   }
   const program = gl.createProgram();

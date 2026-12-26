@@ -1,27 +1,28 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Diagnosing outages at Google Cloud — Xiao Huang</title>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Anomaly detection at Google Cloud — Xiao Huang</title>
     <meta
-      name="description"
-      content="I reduced 5 PB of logs to 100 GB of summaries that on-call engineers could query."
-    />
-    <meta property="og:title" content="Diagnosing outages at Google Cloud — Xiao Huang" />
-    <meta property="og:type" content="article" />
+      content="I built a Bayesian anomaly detector that helped on-call engineers find affected clients in under five minutes."
+      name="description">
+    <meta content="Anomaly detection at Google Cloud — Xiao Huang" property="og:title">
+    <meta content="article" property="og:type">
     <meta
-      property="og:description"
-      content="I reduced 5 PB of logs to 100 GB of summaries that on-call engineers could query."
-    />
-    <meta property="og:url" content="https://xiaohuang-6.github.io/work/google-internship/" />
-    <meta property="og:image" content="https://xiaohuang-6.github.io/work/google-internship/preview.jpg" />
-    <meta property="og:image:alt" content="A telemetry pipeline turning log events into anomaly alerts" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://xiaohuang-6.github.io/work/google-internship/" />
-    <link rel="icon" href="../../assets/mark.svg" />
+      content="I built a Bayesian anomaly detector that helped on-call engineers find affected clients in under five minutes."
+      property="og:description">
+    <meta content="https://xiaohuang-6.github.io/work/google-internship/" property="og:url">
+    <meta content="https://xiaohuang-6.github.io/work/google-internship/preview.jpg" property="og:image">
+    <meta
+      content="Simulated traffic showing one client's slowdown hidden in the average."
+      property="og:image:alt">
+    <meta content="1200" property="og:image:width">
+    <meta content="630" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <link href="https://xiaohuang-6.github.io/work/google-internship/" rel="canonical">
+    <link href="../../assets/mark.svg" rel="icon">
     <script>
       location.replace("../../#google-internship");
     </script>
@@ -31,33 +32,42 @@
           18px/1.6 system-ui,
           sans-serif;
         max-width: 720px;
-        margin: 5vh auto;
+        margin: 4vh auto;
         padding: 24px;
-        color: #e9f1ff;
-        background: #07152b;
+        color: #253741;
+        background: white;
+      }
+      h1 {
+        font:
+          500 2.3em/1.15 Georgia,
+          serif;
+        letter-spacing: -0.03em;
       }
       img {
+        display: block;
         width: 100%;
         height: auto;
-        border-radius: 14px;
+        border: 1px solid #d7dfe1;
       }
       a {
-        color: #a3eaff;
+        color: #125b79;
       }
     </style>
   </head>
   <body>
     <main>
-      <p>Xiao Huang · Google Cloud · ML infrastructure</p>
-      <h1>Diagnosing outages at Google Cloud</h1>
+      <p>Xiao Huang · Google Cloud · Summer 2026</p>
+      <h1>When one client slows down</h1>
       <img
-        src="preview.jpg"
-        alt="A telemetry pipeline turning log events into anomaly alerts"
-        width="1200"
+        alt="Simulated traffic showing one client's slowdown hidden in the average."
         height="630"
-      />
-      <p>I reduced 5 PB of logs to 100 GB of summaries that on-call engineers could query.</p>
-      <a href="../../#google-internship">Read the project on Xiao Huang’s website →</a>
+        src="preview.jpg"
+        width="1200">
+      <p>
+        I built a Bayesian anomaly detector that helped on-call engineers find affected clients in under five
+        minutes.
+      </p>
+      <a href="../../#google-internship">Read the project →</a>
     </main>
   </body>
 </html>

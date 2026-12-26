@@ -11,7 +11,7 @@
   }
   menu.onclick = () => toggleNav(!nav.classList.contains("open"));
   document.addEventListener("click", (e) => {
-    if (!menu.contains(e.target)) toggleNav(false);
+    if (nav.classList.contains("open") && !menu.contains(e.target)) toggleNav(false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("open")) {
@@ -150,6 +150,7 @@
     reader.showModal();
     reader.scrollTop = 0;
     if (article.id === "hole-bifurcation") initKinetics(article);
+    if (article.id === "battery-mlip") $("#family").onchange();
   }
   function closeCase() {
     if (history.state?.fromWork) history.back();
@@ -218,7 +219,7 @@
     });
   }
   explain(".audit", [
-    "The agent keeps shrinking the time step. The answer barely changes because most of the error comes from an assumption in the physical model.",
+    "An agent keeps reducing the time step even though the error comes from the underlying physics.",
     "The agent claims a new result in its manuscript. An earlier paper had already reported it.",
     "The agent runs the main experiment but skips a control the instructions asked for.",
   ]);
@@ -228,15 +229,12 @@
   ]);
 
   const structures = [
-    [
-      "D",
-      "The graph combines all five structures. The model above shows the silicon cluster in cyan and lithium in gold.",
-    ],
+    ["D", "The bars combine all five structures. The example above shows lithium on intact graphene."],
     ["A", "Pristine graphene has a regular grid of carbon hexagons. Lithium is shown in gold."],
     ["B1", "One carbon atom is missing near the lithium atom, shown in gold."],
     ["B2", "Two neighboring carbon atoms are missing near the lithium atom."],
     ["C", "Rotating a carbon bond changes four hexagons into two pentagons and two heptagons."],
-    ["D", "Four silicon atoms form a cluster above the sheet. The cluster is cyan and lithium is gold."],
+    ["D", "Four silicon atoms form a cluster above the sheet. The cluster is green and lithium is amber."],
   ];
   const results = [
     [450, 267.5, 40.6],
@@ -246,14 +244,16 @@
     [496.3, 297.5, 40.1],
     [427.5, 258.5, 39.5],
   ];
-  $("#family").onchange = () => {
+  $("#family").onchange = (event) => {
     const index = $("#family").selectedIndex;
     const [before, after, drop] = results[index];
 
     const [code, text] = structures[index];
 
     $(".sample figcaption").textContent = text;
-    document.dispatchEvent(new CustomEvent("structure", { detail: code }));
+    if (event?.type !== "illustration" && (event || reader.contains($("#family")))) {
+      document.dispatchEvent(new CustomEvent("structure", { detail: code }));
+    }
     $("#benchmark").innerHTML =
       [before, after]
         .map(
@@ -272,6 +272,10 @@
       "% lower force error</strong>";
   };
   $("#family").onchange();
+  document.addEventListener("illustration", (event) => {
+    $("#family").selectedIndex = event.detail;
+    $("#family").onchange(event);
+  });
   function compare(index) {
     const [base, final, note] = index
       ? ["−8.38", "−9.20", "A more negative score means AutoDock Vina predicts tighter binding."]
@@ -387,7 +391,8 @@
   }
 
   document.documentElement.classList.add("ready");
-  route();
+  if (document.readyState === "complete") route();
+  else document.addEventListener("DOMContentLoaded", route, { once: true });
   initViewer();
   function initViewer() {
     const root = $("#model"),
@@ -424,7 +429,7 @@
     function step(now) {
       const dt = now - then;
       if (dt > (viewer.software ? 55 : 32)) {
-        viewer.rotate(Math.min(125, dt) * 0.000146, 0);
+        viewer.rotate(Math.min(125, dt) * 0.000096, 0);
         then = now;
       }
       frame = requestAnimationFrame(step);
@@ -445,7 +450,7 @@
       if (busy || viewer || btn.hidden) return;
       busy = true;
       try {
-        viewer = await (await import("./viewer.js?v=orbit2")).createViewer(canvas);
+        viewer = await (await import("./viewer.js?v=research-1")).createViewer(canvas);
         canvas.hidden = false;
         poster.hidden = true;
         reset.hidden = false;
@@ -509,10 +514,16 @@
       else viewer.rotate(...steps[e.key]);
     };
     new ResizeObserver(() => viewer?.rotate(0, 0)).observe(root);
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      sync();
-    }).observe(root);
+    // The square canvas extends past the visible ribbon. Measure its frame
+    // and exclude the sticky navigation so the renderer rests on project pages.
+    new IntersectionObserver(
+      (entries) => {
+        const e = entries.at(-1);
+        visible = e.isIntersecting && e.intersectionRatio >= 0.08;
+        sync();
+      },
+      { rootMargin: "-60px 0px 0px", threshold: [0, 0.08] },
+    ).observe(root.parentElement);
     document.addEventListener("visibilitychange", sync);
     document.addEventListener("cinema-toggle", sync);
     new MutationObserver(sync).observe(reader, { attributes: true, attributeFilter: ["open"] });
