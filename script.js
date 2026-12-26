@@ -450,7 +450,7 @@
       if (busy || viewer || btn.hidden) return;
       busy = true;
       try {
-        viewer = await (await import("./viewer.js?v=research-1")).createViewer(canvas);
+        viewer = await (await import("./viewer.js?v=layout-1")).createViewer(canvas);
         canvas.hidden = false;
         poster.hidden = true;
         reset.hidden = false;

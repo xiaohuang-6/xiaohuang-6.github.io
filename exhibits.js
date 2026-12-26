@@ -17,8 +17,16 @@ function choose(group, select) {
 // One visibility policy for the page and the enlarged version of each exhibit.
 function motion(el, refresh, title) {
   const button = q(el, ".motion");
-  const state = { playing: !reduced.matches, visible: false };
+  // Side-by-side figures wait for a visitor to start them. A single
+  // figure in an article or narrow layout can demonstrate its steps once.
+  const gallery = Boolean(el.closest(".study"));
+  const columns = matchMedia("(min-width: 741px)");
+  const state = { playing: false, visible: false };
+  let explicit = false;
   function sync() {
+    if (!explicit) {
+      state.playing = !reduced.matches && (!gallery || !columns.matches || dialog.contains(el));
+    }
     state.active =
       state.visible &&
       !document.hidden &&
@@ -32,6 +40,7 @@ function motion(el, refresh, title) {
     refresh(state);
   }
   state.change = (playing) => {
+    explicit = true;
     state.playing = playing;
     sync();
   };
@@ -47,7 +56,11 @@ function motion(el, refresh, title) {
   new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ["open"] });
   document.addEventListener("visibilitychange", sync);
   document.addEventListener("cinema-toggle", sync);
-  reduced.addEventListener("change", () => state.change(!reduced.matches));
+  if (gallery) columns.addEventListener("change", sync);
+  reduced.addEventListener("change", () => {
+    explicit = false;
+    sync();
+  });
   button.addEventListener("click", () => {
     if (!state.active && !state.playing) {
       const rect = el.getBoundingClientRect();

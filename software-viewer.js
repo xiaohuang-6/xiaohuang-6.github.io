@@ -18,9 +18,9 @@ export function softwareViewer(canvas, vertices, indices, ambient) {
     for (let k = 3; k <= 5; k++) vertices[j + k] /= length;
     const t = Math.min(1, Math.max(0, 0.52 + vertices[j + 1] * 0.58 - vertices[j] * 0.3));
     const ao = 1 - Math.min(0.42, (ambient[i] || 0) / 125);
-    base[3 * i] = vertices[j + 6] ? 0.91 : (0.12 + t * 0.3) * ao;
-    base[3 * i + 1] = vertices[j + 6] ? 0.49 : (0.26 + 0.46 * t) * ao;
-    base[3 * i + 2] = vertices[j + 6] ? 0.08 : (0.38 + 0.42 * t) * ao;
+    base[3 * i] = vertices[j + 6] ? 1.0 : (0.28 + t * 0.42) * ao;
+    base[3 * i + 1] = vertices[j + 6] ? 0.65 : (0.46 + 0.38 * t) * ao;
+    base[3 * i + 2] = vertices[j + 6] ? 0.19 : (0.59 + 0.3 * t) * ao;
   }
   function draw() {
     const size = Math.min(680, Math.round(canvas.clientWidth * Math.min(1.5, devicePixelRatio)));
@@ -64,7 +64,7 @@ export function softwareViewer(canvas, vertices, indices, ambient) {
         0.65 * Math.max(0, -0.48 * nx + 0.69 * ny + 0.53 * nz) +
         0.2 * Math.max(0, 0.8 * nx + 0.53 * nz);
       const spec =
-        0.25 * Math.pow(Math.max(0, -0.28 * nx + 0.38 * ny + 0.88 * nz), 38) + 0.11 * (1 - nz) ** 3;
+        0.17 * Math.pow(Math.max(0, -0.28 * nx + 0.38 * ny + 0.88 * nz), 38) + 0.11 * (1 - nz) ** 3;
       projected[m + 3] = 255 * (base[k] * diffuse + spec);
       projected[m + 4] = 255 * (base[k + 1] * diffuse + spec);
       projected[m + 5] = 255 * (base[k + 2] * diffuse + spec);

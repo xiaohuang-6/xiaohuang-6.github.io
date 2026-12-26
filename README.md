@@ -8,7 +8,7 @@ Use an HTTP server that supports byte ranges so visitors can jump between chapte
 
 - `index.html` contains the biography, projects and publications. Each `data-exhibit` has a matching case article. Keep those IDs stable for incoming links.
 - `style.css` sets the site typography, layout and controls. `studio.css` styles the figures and the interactive calculations.
-- `script.js` handles navigation, project dialogs and the homepage viewer. `exhibits.js` controls the incident simulation, animated film and models. The EGFR ribbon rotates until paused. Each guided figure runs once as it comes into view. Selecting a step pauses the figure. Motion stops off screen. Visitors who prefer reduced motion start with still images.
+- `script.js` handles navigation, project dialogs and the homepage viewer. `exhibits.js` controls the incident simulation, animated film and models. The EGFR ribbon rotates until paused. The featured figures play once when they enter the viewport. The six smaller projects wait for input when displayed side by side. In a single column or an open article they can play one guided sequence. Choosing a step pauses the figure. Motion stops off screen. Visitors who prefer reduced motion start with still images.
 - `work/<id>/` contains the sharing preview for each project. With JavaScript enabled, the link opens the corresponding project on the main page. Keep the titles and descriptions in sync with the articles.
 - `assets/Xiao_Huang_CV_Public.pdf` is the public CV. The two recital players connect to YouTube only after a visitor chooses a performance.
 
