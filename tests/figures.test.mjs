@@ -1,7 +1,7 @@
 // Run with a current release of Node: node --test tests/*.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { normalWait, predict, traffic } from "../forecast.js";
+import { normalWait, predict, requestWindow, traffic, training } from "../forecast.js";
 import { generator, solve } from "../kinetics.js";
 import { threeBody } from "../orbit-physics.js";
 
@@ -59,6 +59,43 @@ test("An incident affects the measurements, never the fitted forecast", () => {
   close(peak.client - peak.average, 28.2);
   assert.equal(peak.client.toFixed(1), "41.9");
   assert.equal(peak.average.toFixed(1), "13.7");
+});
+test("The four log rows, retained example and forecast describe the same 30 seconds", () => {
+  assert.equal(training.length, 600);
+  training.forEach((value, i) => close(value, normalWait(i - 600)));
+  for (const [kind, waiting, first] of [
+    [0, 419, 49],
+    [1, 248, 34],
+    [2, 349, 47],
+  ]) {
+    const rows = traffic(kind);
+    const batch = requestWindow(rows);
+    assert.equal(batch.index * 30, 27 * 60);
+    assert.equal(batch.attempts.length, 4);
+    assert.equal(sum(batch.attempts.map((r) => r.elapsed)), 1000);
+    assert.equal(batch.elapsed, 1000);
+    assert.equal(sum(batch.attempts.map((r) => r.wait)), waiting);
+    assert.equal(batch.waiting, waiting);
+    for (const row of batch.attempts) {
+      assert.match(row.start, /^09:27:[0-2][0-9]$/);
+      assert(row.wait >= 0 && row.wait <= row.elapsed);
+    }
+    assert(batch.attempts.includes(batch.sample));
+    assert.equal(batch.sample.start, "09:27:17");
+    const reading = rows[batch.index];
+    close(batch.fraction, waiting / 10);
+    assert.equal(batch.fraction.toFixed(1), reading.client.toFixed(1));
+    assert.equal(reading.lower.toFixed(1), "9.5");
+    assert.equal(reading.upper.toFixed(1), "15.7");
+    assert(reading.clientFlag && !reading.averageFlag);
+    assert.equal(
+      rows.findIndex((r) => r.clientFlag),
+      first,
+    );
+    // Weighting all traffic cannot change any individual request.
+    assert.deepEqual(requestWindow(traffic(kind, 100)), batch);
+  }
+  assert.equal(requestWindow(traffic()).sample.wait, 168);
 });
 test("The teaching model conserves two holes and both endpoints absorb them", () => {
   for (const rep of [0.3, 1.1, 1.6, 2])

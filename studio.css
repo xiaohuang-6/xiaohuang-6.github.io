@@ -325,37 +325,6 @@ input[type="range"]:focus-visible {
 .case .cloud-flow {
   margin: 24px 0 30px;
 }
-.pipeline {
-  display: grid;
-  grid-template-columns: 1fr 1.07fr 1fr 1fr;
-  gap: 0;
-  padding: 0;
-  margin: 23px 0 28px;
-  list-style: none;
-  background: var(--panel);
-  border: 1px solid var(--line);
-}
-.pipeline li {
-  position: relative;
-  padding: 19px 8px;
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-}
-.pipeline li strong {
-  display: block;
-  color: var(--ink);
-  font-size: 14px;
-  margin-bottom: 3px;
-}
-.pipeline li + li:before {
-  position: absolute;
-  content: "→";
-  font-size: 17px;
-  top: calc(50% - 14px);
-  left: -9px;
-  color: var(--blue);
-}
 /* Annotated optical charge transfer */
 .movie {
   width: 100%;
@@ -909,15 +878,6 @@ dialog:has(.movie.expanded) {
     padding: 18px 14px;
     margin-inline: -6px;
   }
-  .case .pipeline {
-    grid-template-columns: 1fr 1fr;
-  }
-  .case .pipeline li {
-    padding-block: 12px;
-  }
-  .pipeline li:nth-child(3):before {
-    content: none;
-  }
   .replay {
     font-size: 12px;
   }
@@ -1120,12 +1080,6 @@ dialog:has(.movie.expanded) {
     margin: 6px 0;
     display: block;
     width: 100%;
-  }
-  .pipeline li strong {
-    font-size: 12px;
-  }
-  .pipeline li {
-    font-size: 11px;
   }
   .case .readout {
     font-size: 13px;

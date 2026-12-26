@@ -46,15 +46,15 @@ export function predict(history, length) {
   }
   return points;
 }
-const reference = predict(
-  Array.from({ length: 600 }, (_, i) => normalWait(i - 600)),
-  91,
-);
+export const training = Array.from({ length: 600 }, (_, i) => normalWait(i - 600));
+const reference = predict(training, 91);
 export function traffic(kind = 0, percent = 6) {
   return reference.map(({ expected, lower, upper }, i) => {
-    const excess = [30 * Math.exp(-(((i - 54) / 3) ** 2)), (Math.max(0, i - 27) * 30) / 63, i >= 47 ? 23 : 0][
-      kind
-    ];
+    const excess = [
+      30 * Math.exp(-(((i - 54) / 3) ** 2)),
+      (Math.max(0, i - 27) * 30) / 63,
+      i >= 47 ? 23 : 0,
+    ][kind];
     const normal = normalWait(i);
     const client = normal + excess;
     const average = normal + (percent / 100) * excess;
@@ -68,4 +68,27 @@ export function traffic(kind = 0, percent = 6) {
       averageFlag: average > upper,
     };
   });
+}
+
+// One worked example in the 09:27 window. The four attempts below are
+// invented to match the model input, rounded to the nearest millisecond.
+// A shared denominator of 1,000 ms keeps the arithmetic easy to check.
+export function requestWindow(rows) {
+  const index = 54;
+  const total = [180, 240, 320, 260];
+  const starts = ["09:27:03", "09:27:08", "09:27:17", "09:27:26"];
+  const target = Math.round(rows[index].client * 10);
+  const waits = [0.12, 0.22, 0.4].map((share) => Math.round(share * target));
+  waits.push(target - waits.reduce((sum, n) => sum + n, 0));
+  const attempts = total.map((elapsed, i) => ({ start: starts[i], wait: waits[i], elapsed }));
+  const waiting = attempts.reduce((sum, row) => sum + row.wait, 0);
+  const elapsed = attempts.reduce((sum, row) => sum + row.elapsed, 0);
+  return {
+    index,
+    attempts,
+    elapsed,
+    waiting,
+    fraction: (100 * waiting) / elapsed,
+    sample: attempts[2],
+  };
 }

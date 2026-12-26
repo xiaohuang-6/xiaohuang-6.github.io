@@ -23,7 +23,7 @@
     <link href="assets/mark.svg?v=layout-1" rel="icon" type="image/svg+xml">
     <link as="font" crossorigin href="assets/fonts/serif.woff2" rel="preload" type="font/woff2">
     <link as="font" crossorigin href="assets/fonts/inter.woff2" rel="preload" type="font/woff2">
-    <link href="style.css?v=layout-1" rel="stylesheet">
+    <link href="style.css?v=flow-1" rel="stylesheet">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -56,8 +56,9 @@
       }
     </script>
     <script defer src="script.js?v=layout-1"></script>
-    <link href="studio.css?v=layout-1" rel="stylesheet">
-    <script src="exhibits.js?v=layout-1" type="module"></script>
+    <link href="studio.css?v=flow-1" rel="stylesheet">
+    <link href="pipeline.css?v=flow-1" rel="stylesheet">
+    <script src="exhibits.js?v=flow-1" type="module"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -320,94 +321,194 @@
                 >
               </h3>
               <p>
-                A service can look healthy on average even when one client slows down. I built a detector that
-                compares each client with its own history.
+                When one client slows down, the service average can look fine. I built a detector to help
+                on-call engineers trace the cause and warn clients of a possible outage.
               </p>
             </div>
-            <ol aria-label="From logs to an alert" class="process">
-              <li><span>Request logs</span><strong>5 PB</strong></li>
-              <li><span>Spanner summaries</span><strong>100 GB</strong></li>
-              <li><span>Anomaly detection</span><strong>Bayesian time series</strong></li>
-              <li><span>Outage triage</span><strong>Under 5 minutes</strong></li>
-            </ol>
-            <figure class="exhibit cloud-flow" data-exhibit="google-internship">
-              <div class="figure-title">
-                <strong>Time spent waiting</strong><span>Simulated traffic</span>
-              </div>
-              <div class="incident">
-                <div class="key">
-                  <span class="client-line">One client</span><span class="avg-line">All clients</span
-                  ><span class="expected">95% forecast interval</span>
-                </div>
-                <div class="plot">
-                  <svg
-                    aria-label="Simulated waiting time for one client and the service average."
-                    role="img"
-                  ></svg>
-                </div>
-                <div class="readings">
-                  <time data-clock>09:27</time
-                  ><span class="client-value">Client <b data-client-value></b></span
-                  ><span class="all-value">All <b data-average></b></span
-                  ><button aria-label="Replay the change in waiting time" class="replay" type="button">
-                    ↻ Replay
+            <div class="exhibit cloud-demo" data-exhibit="google-internship">
+              <figure class="journey" aria-label="From request logs to an outage warning" hidden>
+                <div class="journey-head">
+                  <div class="scenario-title"><strong>Client Atlas · East region</strong><span>Simulated traffic</span></div>
+                  <div class="patterns" role="group" aria-label="Simulated slowdown">
+                    <button type="button" aria-pressed="true">Spike</button>
+                    <button type="button" aria-pressed="false">Gradual drift</button>
+                    <button type="button" aria-pressed="false">Level shift</button>
+                  </div>
+                  <button type="button" class="flow-play" aria-label="Play the four stages">
+                    <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+                      <path class="start" d="M5 3 16 10 5 17Z"></path>
+                      <path class="stop" d="M7 3.5v13M13 3.5v13"></path>
+                      <path class="restart" d="M3 3v5.5h5.5M3.5 8a7 7 0 1 1 .2 5"></path>
+                    </svg>
+                    <span>Play</span>
                   </button>
                 </div>
-                <input
-                  aria-label="Inspect a 30-second window"
-                  class="inspect"
-                  max="90"
-                  min="0"
-                  type="range"
-                  value="54">
-                <div class="traffic">
-                  <label for="portion">Client’s share of traffic</label
-                  ><output for="portion" id="client-share">6%</output
-                  ><input id="portion" max="100" min="1" type="range" value="6">
-                </div>
-                <p aria-live="polite" class="finding">
-                  At 6% of traffic, this client’s slowdown barely moves the average.
-                </p>
-                <div aria-label="Type of slowdown" class="tabs modes" role="group">
-                  <button aria-pressed="true" type="button">Spike</button
-                  ><button aria-pressed="false" type="button">Gradual drift</button
-                  ><button aria-pressed="false" type="button">Level shift</button>
-                </div>
-                <div class="incident-details">
-                  <div class="report">
-                    <span>First flag for this client <b data-at></b></span
-                    ><span>First flag for all traffic <b data-all-at></b></span>
+                <div class="flow-grid">
+                  <div class="flow-nav" role="group" aria-label="Inspect a stage">
+                    <button type="button" aria-pressed="true" aria-controls="log-step">
+                      <span><i>1</i> <span class="wide-only">Request logs</span><span class="small-only">Logs</span></span>
+                      <b>5 PB</b>
+                    </button>
+                    <button type="button" aria-pressed="false" aria-controls="group-step">
+                      <span><i>2</i> <span class="wide-only">Spanner<span class="summary-word"> summary</span></span><span class="small-only">Group</span></span>
+                      <b>100 GB</b>
+                    </button>
+                    <button type="button" aria-pressed="false" aria-controls="score-step">
+                      <span><i>3</i> <span class="wide-only">Client baseline</span><span class="small-only">Detect</span></span>
+                      <b>BSTS</b>
+                    </button>
+                    <button type="button" aria-pressed="false" aria-controls="alert-step">
+                      <span><i>4</i> Triage</span>
+                      <b>Hours → &lt;5 min</b>
+                    </button>
                   </div>
-                  <details class="example-notes">
-                    <summary>How the example works</summary>
-                    <p>
-                      I made this example for the site. It uses a small Bayesian time series model and
-                      simulated data. It doesn’t run Google’s code or use customer logs.
-                    </p>
-                    <p>
-                      A Kalman filter learns a baseline and a repeating pattern from earlier observations. The
-                      shaded band covers the middle 95% of the model’s forecast for a normal observation. I
-                      hold the forecast fixed while the simulated incident unfolds, then flag points above the
-                      band.
-                    </p>
-                    <p>
-                      For clarity, both groups start with the same normal behavior. Only one group slows down.
-                      Changing its share of traffic changes how much of the delay shows up in the average.
-                    </p>
-                    <a href="https://github.com/xiaohuang-6/xiaohuang-6.github.io/blob/main/forecast.js"
-                      >Read the example code ↗</a
-                    ><a
-                      href="https://github.com/xiaohuang-6/xiaohuang-6.github.io/blob/main/tests/figures.test.mjs"
-                      >Tests for the figures ↗</a
-                    >
-                  </details>
+                  <div class="flow-panels">
+                    <div class="flow-panel" id="log-step">
+                      <div class="window-line"><span>Metadata reads</span><span class="small-only">5 PB of logs</span></div>
+                      <table class="attempts">
+                        <caption class="sr">Four simulated metadata read attempts for Atlas in the East region, times in milliseconds</caption>
+                        <thead><tr><th scope="col">Start</th><th scope="col">Wait (ms)</th><th scope="col">Total (ms)</th></tr></thead>
+                        <tbody></tbody>
+                      </table>
+                      <svg class="bridge funnel" viewBox="0 0 44 110" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M1 5C20 5 19 46 43 46V64C19 64 20 105 1 105Z"></path>
+                        <g></g>
+                      </svg>
+                    </div>
+                    <div class="flow-panel" id="group-step">
+                      <div class="window-line"><span>09:27:00 – 09:27:30</span><span class="small-only">100 GB</span></div>
+                      <div class="group-math">
+                        <span><strong data-window-share></strong> <span data-window-unit>waiting</span></span>
+                        <div class="busy-bar" aria-hidden="true"><i></i></div>
+                        <span data-window-sum></span>
+                      </div>
+                      <div class="kept"><span>Saved sample</span><time data-saved>09:27:17</time></div>
+                      <svg class="bridge" viewBox="0 0 44 20" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M2 10H40M34 5L40 10 34 15"></path><circle r="3" cy="10" cx="3"></circle>
+                      </svg>
+                    </div>
+                    <div class="flow-panel" id="score-step">
+                      <div class="window-line"><span>Wait at 09:27</span><span class="flagged" data-flag></span></div>
+                      <svg class="flow-chart" role="img" aria-label="Atlas waiting time against the forecast from its own history"></svg>
+                      <div class="forecast-key"><span>95% forecast</span><b data-window-range></b></div>
+                      <svg class="bridge" viewBox="0 0 44 20" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M2 10H40M34 5L40 10 34 15"></path><circle r="3" cy="10" cx="3"></circle>
+                      </svg>
+                    </div>
+                    <div class="flow-panel" id="alert-step">
+                      <div class="window-line"><span>First flag for Atlas</span><time data-first></time></div>
+                      <div class="alert-outcomes">
+                        <div><strong>On call</strong><span>Check Atlas’s reads in East.</span>
+                          <button class="open-request" type="button" aria-controls="sample-note" aria-expanded="false">Inspect saved request</button>
+                        </div>
+                        <div><strong>Client warning</strong><span>“Metadata reads in East are slow. Some may time out.”</span></div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <noscript
-                >When one client accounts for 6% of requests, a 30 percentage point increase in its wait
-                fraction adds just 1.8 points to the average.</noscript
-              >
-            </figure>
+                <div id="sample-note" role="region" aria-label="Saved request" hidden>
+                  <div class="sample-bars">
+                    <strong>Atlas · East · 09:27:17</strong>
+                    <div class="busy-bar" aria-hidden="true"><i></i></div>
+                    <div class="sample-key"><span></span><span></span></div>
+                  </div>
+                  <span class="sample-find"></span>
+                </div>
+                <figcaption class="flow-caption">
+                  <span class="step-count" aria-hidden="true"></span>
+                  <span class="explanation"></span>
+                  <span class="sr" role="status"></span>
+                  <div class="step-controls">
+                    <button type="button" aria-label="Previous stage">←</button>
+                    <button type="button" aria-label="Next stage">→</button>
+                  </div>
+                </figcaption>
+              </figure>
+              <noscript>
+                <p>I grouped 5 PB of logs by client, caller, region and time in Spanner. The 100 GB of
+                summaries kept timing signals and sample requests. A Bayesian time series model learned each
+                client’s usual behavior and flagged changes. Engineers could trace a sample to investigate
+                the cause and warn clients of a possible outage.</p>
+              </noscript>
+              <details class="compare-traffic" hidden>
+                <summary>Compare Atlas with all clients</summary>
+                <figure class="cloud-flow">
+                  <div class="figure-title">
+                    <strong>Time spent waiting</strong><span>Simulated traffic</span>
+                  </div>
+                  <div class="incident">
+                    <div class="key">
+                      <span class="client-line">Atlas</span><span class="avg-line">All clients</span
+                      ><span class="expected">95% forecast interval</span>
+                    </div>
+                    <div class="plot">
+                      <svg
+                        aria-label="Simulated waiting time for one client and the service average."
+                        role="img"
+                      ></svg>
+                    </div>
+                    <div class="readings">
+                      <time data-clock>09:27</time
+                      ><span class="client-value">Atlas <b data-client-value></b></span
+                      ><span class="all-value">All <b data-average></b></span
+                      ><button aria-label="Replay the change in waiting time" class="replay" type="button">
+                        ↻ Replay
+                      </button>
+                    </div>
+                    <input
+                      aria-label="Inspect a 30-second window"
+                      class="inspect"
+                      max="90"
+                      min="0"
+                      type="range"
+                      value="54">
+                    <div class="traffic">
+                      <label for="portion">Atlas’s share of traffic</label
+                      ><output for="portion" id="client-share">6%</output
+                      ><input id="portion" max="100" min="1" type="range" value="6">
+                    </div>
+                    <p aria-live="polite" class="finding">
+                      At 6% of traffic, this client’s slowdown barely moves the average.
+                    </p>
+                    <div aria-label="Type of slowdown" class="tabs modes" role="group">
+                      <button aria-pressed="true" type="button">Spike</button
+                      ><button aria-pressed="false" type="button">Gradual drift</button
+                      ><button aria-pressed="false" type="button">Level shift</button>
+                    </div>
+                    <div class="incident-details">
+                      <div class="report">
+                        <span>First flag for Atlas <b data-at></b></span
+                        ><span>First flag for all traffic <b data-all-at></b></span>
+                      </div>
+                      <details class="example-notes">
+                        <summary>How the example works</summary>
+                        <p>
+                          I made this example for the site with simulated requests and a small Bayesian time
+                          series model. The four reads add up to the wait fraction for the 09:27 window. The
+                          animation shows the last half hour of the five hours I used to fit the model.
+                        </p>
+                        <p>
+                          A Kalman filter learns a baseline and a repeating pattern from earlier observations.
+                          The shaded band shows the middle 95% of the forecast. I hold that forecast fixed
+                          while the incident unfolds and flag points above the band.
+                        </p>
+                        <p>
+                          Both groups start with the same baseline. I used the same average request duration
+                          for both so I could weight their wait fractions by their shares of traffic. Only
+                          Atlas spends more time waiting.
+                        </p>
+                        <a href="https://github.com/xiaohuang-6/xiaohuang-6.github.io/blob/main/forecast.js"
+                          >Read the example code ↗</a
+                        ><a
+                          href="https://github.com/xiaohuang-6/xiaohuang-6.github.io/blob/main/tests/figures.test.mjs"
+                          >Tests for the figures ↗</a
+                        >
+                      </details>
+                    </div>
+                  </div>
+                </figure>
+              </details>
+            </div>
             <div class="read-more">
               <a aria-haspopup="dialog" class="detail" href="#google-internship"
                 >How I built the detector<span aria-hidden="true"> →</span></a
@@ -1894,21 +1995,15 @@
             started.
           </p>
           <p>
-            I trained a Bayesian anomaly detector and deployed it in SQL. It narrowed the search to a client,
-            a region and a time window in under five minutes. The system could also alert Cloud users when a
-            slowdown started.
+            I trained a Bayesian anomaly detector and deployed it in SQL. In under five minutes, an
+            engineer could narrow the search to a client, region and time window, then open a sample
+            request to trace the cause. We could also warn a client that a slowdown put their service at risk.
           </p>
-          <ol aria-label="Data flow" class="pipeline">
-            <li><strong>Request logs</strong>5 PB of events</li>
-            <li><strong>Spanner</strong>100 GB of summaries</li>
-            <li><strong>Model in SQL</strong>Per-client scores</li>
-            <li><strong>On call</strong>Alert and dashboard</li>
-          </ol>
-          <h3>Why I modeled each client separately</h3>
+          <h3>What happens when one client slows down?</h3>
           <p>
-            Suppose one client accounts for 6% of requests. If the fraction of time it spends waiting goes up
-            by 30 percentage points, the average only goes up by 1.8 points. Move the slider to see when the
-            slowdown starts to show up in the average.
+            In the spike example, Atlas sends 6% of the requests. When its wait fraction rises by 30
+            percentage points, the service average moves by just 1.8 points. Try changing Atlas’s share
+            of traffic under “Compare Atlas with all clients.”
           </p>
           <div class="mount"></div>
           <h3>Engineering decisions</h3>
@@ -1917,8 +2012,9 @@
             <p>
               A request count can stay flat while the client spends more time waiting. I worked with the
               on-call team to choose signals they could follow up on, including the fraction of time a
-              transaction spent idle. My Spanner pipeline grouped requests by client, region and time window.
-              We kept representative transactions so engineers could still inspect individual examples.
+              transaction spent idle. My Spanner pipeline grouped 5 PB of action and attempt logs by client,
+              caller, region and time window. The 100 GB of summaries kept those signals and representative
+              transactions that engineers could inspect.
             </p>
             <h4>Learning a baseline without labels</h4>
             <p>

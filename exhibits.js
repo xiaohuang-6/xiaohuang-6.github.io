@@ -1,4 +1,5 @@
-import { traffic } from "./forecast.js";
+import { traffic } from "./forecast.js?v=flow-1";
+import { pipeline } from "./pipeline.js?v=flow-1";
 const q = (root, sel) => root.querySelector(sel);
 const all = (root, sel) => Array.from(root.querySelectorAll(sel));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -270,10 +271,10 @@ function incident() {
   let mode = 0,
     data = [],
     screen,
-    started = false,
     playing = false,
-    animation = 0,
-    visible = false;
+    animation = 0;
+  const overview = pipeline(document.querySelector(".journey"), whenVisible, (i) => setPattern(i));
+  const comparison = el.closest("details");
   const clock = (i) => "09:" + String(Math.floor(i / 2)).padStart(2, "0") + (i % 2 ? ":30" : "");
   const pct = (n) => n.toFixed(1) + "%";
   function selectTime(i) {
@@ -288,7 +289,10 @@ function incident() {
     q(plot, ".probe").setAttribute("transform", "translate(" + x(i) + " 0)");
     q(plot, ".client-spot").setAttribute("cy", y(client));
     q(plot, ".average-spot").setAttribute("cy", y(average));
-    scrub.setAttribute("aria-valuetext", clock(i) + ". Client " + pct(client) + ", average " + pct(average));
+    scrub.setAttribute(
+      "aria-valuetext",
+      clock(i) + ". Client " + pct(client) + ", average " + pct(average),
+    );
   }
   function axes() {
     const width = Math.round(plot.clientWidth);
@@ -374,26 +378,27 @@ function incident() {
       '<circle class="average-spot" r="3.6" fill="#1b567f" stroke="white" stroke-width="1.3"/></g>';
     selectTime(+scrub.value);
   }
-  function refresh() {
+  function refresh(changePattern = false) {
     const percent = +share.value;
     data = traffic(mode, percent);
     const first = data.findIndex((d) => d.clientFlag),
       global = data.findIndex((d) => d.averageFlag);
     const max = Math.max(...data.map((d) => d.client));
+    if (changePattern) overview.update(data, mode, clock(first));
     q(el, "#client-share").textContent = percent + "%";
     share.setAttribute("aria-valuetext", percent + " percent of traffic");
     q(el, "[data-at]").textContent = clock(first);
     q(el, "[data-all-at]").textContent = global < 0 ? "None" : clock(global);
     const note =
       global < 0
-        ? "This client accounts for " +
+        ? "Atlas accounts for " +
           percent +
           "% of requests. Its wait fraction peaks at " +
           pct(max) +
           ", but the average stays in the expected range."
         : "At " +
           percent +
-          "% of traffic, this client moves the average outside the expected range. The first flag appears at " +
+          "% of traffic, Atlas moves the average outside the expected range. The first flag appears at " +
           clock(global) +
           ".";
     q(el, ".finding").textContent = note;
@@ -406,12 +411,12 @@ function incident() {
     replay.textContent = "↻ Replay";
     replay.setAttribute("aria-label", "Replay the change in waiting time");
     if (screen) q(plot, ".curves")?.removeAttribute("style");
-    if (finish) selectTime([54, 90, 54][mode]);
+    if (finish) selectTime(54);
   }
   function play() {
     stop();
     if (!screen) return;
-    started = true;
+    overview.pause();
     playing = true;
     replay.textContent = "Ⅱ Pause";
     replay.setAttribute("aria-label", "Pause the time series");
@@ -427,26 +432,22 @@ function incident() {
     }
     step(start);
   }
-  choose(q(el, ".modes"), (i) => {
-    if (data.length) started = true;
+  const setPattern = choose(q(el, ".modes"), (i) => {
     stop();
     mode = i;
-    scrub.value = [54, 90, 54][mode];
-    refresh();
+    scrub.value = 54;
+    refresh(true);
   });
   share.addEventListener("input", () => {
-    started = true;
     stop();
     refresh();
   });
   scrub.addEventListener("input", () => {
-    started = true;
     stop();
     selectTime(+scrub.value);
   });
   const inspect = (e) => {
     if (!screen) return;
-    started = true;
     stop();
     const dx = e.clientX - plot.getBoundingClientRect().left;
     selectTime(Math.round((90 * (dx - screen.left)) / (screen.right - screen.left)));
@@ -457,15 +458,15 @@ function incident() {
   };
   replay.onclick = () => (playing ? stop() : play());
   new ResizeObserver(axes).observe(plot);
-  whenVisible(el, 0.46, (on) => {
-    visible = on;
-    if (!visible) {
-      if (playing) stop(true);
-      return;
-    }
-    if (started || reduced.matches) return;
-    axes();
-    play();
+  comparison.hidden = false;
+  comparison.addEventListener("toggle", () => {
+    if (comparison.open) {
+      overview.pause();
+      axes();
+    } else stop(true);
+  });
+  whenVisible(el, 0.12, (on) => {
+    if (!on && playing) stop(true);
   });
   reduced.addEventListener("change", () => {
     if (reduced.matches) stop(true);
