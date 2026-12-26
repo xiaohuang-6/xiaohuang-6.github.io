@@ -729,6 +729,8 @@ dialog {
   max-height: 90vh;
   max-height: 90dvh;
   overscroll-behavior: contain;
+  /* A shared project URL targets the article below the sticky toolbar. */
+  scroll-padding-block-start: 76px;
   box-shadow: 0 24px 120px #06143362;
 }
 dialog::backdrop {
@@ -754,16 +756,48 @@ dialog[open] {
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
-#share {
+#share,
+#ask {
+  display: inline-flex;
+  align-items: center;
   font-size: 14px;
   gap: 8px;
   color: var(--blue);
   padding: 7px;
+  min-height: 40px;
+}
+#share {
+  margin-right: clamp(4px, 1.5vw, 18px);
+}
+#ask {
+  margin-right: auto;
+  flex-shrink: 0;
+}
+#ask:hover,
+#share:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 390px) {
+  #ask span span {
+    display: none;
+  }
+  #share,
+  #ask {
+    font-size: 13px;
+    padding-inline: 4px;
+    gap: 5px;
+  }
 }
 .case {
   padding: 38px 50px 48px;
   max-width: 790px;
   margin: auto;
+}
+.case .note a[download] {
+  display: table;
+  color: var(--blue);
+  margin-top: 8px;
 }
 .case h2 {
   margin: 10px 0 14px;

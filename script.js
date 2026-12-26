@@ -145,6 +145,7 @@
       $(".mount", article).append(element);
       currentExhibit = { element, placeholder };
     }
+    $("#ask").href = $(".discuss a", article).href;
     reader.setAttribute("aria-labelledby", "case-title");
     reader.showModal();
     reader.scrollTop = 0;
@@ -206,7 +207,7 @@
       new URL("work/" + holder.firstElementChild.id + "/", document.baseURI).href,
       $("#share span"),
       "Link copied",
-      "Copy the address bar URL",
+      "Copy page URL",
     );
 
   function explain(selector, entries) {
